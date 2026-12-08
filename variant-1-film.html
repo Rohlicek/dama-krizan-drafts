@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAMA Križan – Variant 1 · Film</title>
+<meta name="claude:search" content="A light, cinematic scroll-driven 3D landing page for a garden company. As you scroll, the camera flies from a potted thuja through a nursery, an irrigation install and a finished hedge, then into services, a hedge calculator, plant catalog, FAQ and contact. Like an Apple-style scroll film.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  #film { height: 1100vh; }
+  .veil { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+  .veil.l { background: linear-gradient(90deg, rgba(239,230,211,.92) 0%, rgba(239,230,211,.7) 30%, rgba(239,230,211,0) 58%); }
+  .veil.r { background: linear-gradient(270deg, rgba(239,230,211,.92) 0%, rgba(239,230,211,.7) 30%, rgba(239,230,211,0) 58%); }
+  .veil.c { background: radial-gradient(ellipse 60% 55% at 50% 52%, rgba(239,230,211,.9), rgba(239,230,211,0) 75%); }
+
+  .c-hero { left: var(--pad); bottom: 15vh; max-width: 54rem; }
+  .c-hero h1 { font-size: clamp(54px, 8.4vw, 132px); margin: 18px 0 22px; }
+  .c-hero .row { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; }
+  .c-hero .acts { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .c-hint { left: 50%; bottom: 4.5vh; margin-left: -60px; width: 120px; color: var(--muted); }
+
+  .c-ch { left: var(--pad); top: 50%; translate: 0 -50%; max-width: 40rem; }
+  .c-ch.right { left: auto; right: var(--pad); }
+  .c-ch h2 { font-size: clamp(40px, 4.8vw, 76px); margin: 16px 0 20px; }
+  .c-ch .chapter-no { color: var(--accent); }
+
+  .tag-float { right: 6vw; }
+  .tag-float .tag-card { transform: rotate(var(--rot)); }
+  .tag-float .string { position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 80px; background: rgba(34,32,26,.35); }
+
+  .c-final { left: 50%; top: 50%; translate: -50% -50%; text-align: center; width: min(92vw, 60rem); }
+  .c-final h2 { font-size: clamp(48px, 7.4vw, 118px); margin: 14px 0 18px; }
+  .c-final .lead { margin: 0 auto; }
+  .c-final .acts { display: flex; gap: 10px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+
+  /* film timeline HUD */
+  .hud { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; display: grid; grid-template-columns: 240px 1fr 120px; gap: 22px; align-items: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); pointer-events: none; transition: opacity .5s; }
+  .hud .bar { position: relative; height: 1.5px; background: var(--line); }
+  .hud .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--fg); }
+  .hud .bar b { position: absolute; top: -4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--fg); }
+  .hud .tc { text-align: right; color: var(--fg); }
+  .hud .scene { color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .skip { position: absolute; right: var(--pad); bottom: 52px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; color: var(--fg); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+  .loader { position: fixed; inset: 0; z-index: 80; background: var(--bg); display: grid; place-items: center; transition: opacity 1s .2s, visibility 1s .2s; }
+  .loader.done { opacity: 0; visibility: hidden; }
+  .loader .mono { color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .c-ch, .c-ch.right { left: var(--pad); right: var(--pad); top: auto; bottom: 14vh; translate: none; }
+    .tag-float { display: none; }
+    .hud { grid-template-columns: 1fr 70px; } .hud .bar { display: none; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="assets/kit.js"></script>
+</head>
+<body class="theme-light">
+<div class="loader" id="loader"><span class="mono">Sadíme scénu…</span></div>
+
+<header class="site-head">
+  <a class="logo" href="index.html" aria-label="DAMA Križan – domov">
+    <svg viewBox="-10 -30 420 190" role="img" aria-hidden="true"><g fill="currentColor"><path fill-rule="evenodd" d="M0 0H40C73 0 94 20 94 50S73 100 40 100H0ZM16 16H40C62 16 77 30 77 50S62 84 40 84H16Z"/><path transform="translate(106)" d="M0 100 37 0H55L92 100H74L46 22 18 100Z"/><path transform="translate(210)" d="M0 100V0H18L51 57 84 0H102V100H85V33L57 82H45L17 33V100Z"/><path transform="translate(324)" d="M0 100 37 0H55L92 100H74L46 22 18 100Z"/></g><g transform="translate(0 132)" fill="none" stroke="currentColor" stroke-width="5.5"><path d="M2.75 0V34M2.75 21 24 0M9.5 14.5 25 34"/><path transform="translate(80)" d="M2.75 34V2.75H15a8.6 8.6 0 0 1 0 17.2H2.75M13 19.95 24 34"/><path transform="translate(158)" d="M2.75 0V34"/><g transform="translate(212)"><path d="M0 2.75H21L0 31.25H21"/><path d="M4.5-12.5 10.5-5.5 16.5-12.5"/></g><path transform="translate(290)" d="M0 34 11.5 0 23 34"/><path transform="translate(369)" d="M2.75 34V2.75L21.25 31.25V0"/></g></svg>
+    <span class="tag">Škôlka · závlahy · realizácie</span>
+  </a>
+  <div class="head-actions">
+    <a class="btn sm" href="#kontakt">Cenová ponuka</a>
+    <a class="btn sm solid" href="tel:+421905394699"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0905 394 699</a>
+  </div>
+</header>
+
+<section class="film" id="film">
+  <div class="stage">
+    <canvas></canvas>
+    <div class="veil l"></div><div class="veil r"></div><div class="veil c"></div>
+
+    <!-- 00 hero -->
+    <div class="cap c-hero" data-in="-1" data-out="0.095">
+      <div class="eyebrow">Škôlka drevín <i>—</i> Závlahy <i>—</i> Realizácie <i>—</i> Kráľová pri Senci</div>
+      <h1 class="display" data-split>Záhrada, ktorá<br>rastie <em>s vami.</em></h1>
+      <div class="row">
+        <p class="lead">Predávame dreviny z vlastnej škôlky, staviame automatické závlahy a realizujeme celé záhrady – v Senci, Bernolákove aj v Bratislave.</p>
+      </div>
+      <div class="acts">
+        <a class="btn solid" href="tel:+421905394699">Zavolať 0905 394 699</a>
+        <a class="btn" href="#kontakt">Cenová ponuka</a>
+      </div>
+    </div>
+    <div class="cap c-hint scroll-hint" data-in="-1" data-out="0.04">Skrolujte<span></span></div>
+
+    <!-- 01 trees -->
+    <div class="cap c-ch" data-in="0.13" data-out="0.31">
+      <span class="chapter-no">01 · Predaj stromov</span>
+      <h2 class="display" data-split>Dreviny s cenou<br>na <em>visačke.</em></h2>
+      <p class="lead">Tuje, vavrínovce, hraby, brezy aj ovocné stromy. Vyberiete si priamo v škôlke v Kráľovej pri Senci – dovezieme, vysadíme a zalejeme.</p>
+      <div class="chips"><span class="chip">Vlastná škôlka</span><span class="chip">Ceny s DPH za kus</span><span class="chip">Doprava aj výsadba</span></div>
+    </div>
+    <div class="cap tag-float" style="top:15vh;right:7vw;--rot:-3deg" data-in="0.16" data-out="0.30"><div class="tag-card"><div class="nm">Thuja occidentalis <b>'Smaragd'</b></div><div class="sk">Tuja západná</div><div class="meta">80–180 cm · 3 ks/bm</div><div class="pr">od 11,90 €<small>ZA KS S DPH</small></div></div></div>
+    <div class="cap tag-float" style="top:44vh;right:23vw;--rot:2.5deg" data-in="0.18" data-out="0.30"><div class="tag-card"><div class="nm">Betula utilis <b>'Doorenbos'</b></div><div class="sk">Breza himalájska</div><div class="meta">250–500 cm</div><div class="pr">od 221,40 €<small>ZA KS S DPH</small></div></div></div>
+    <div class="cap tag-float" style="top:58vh;right:4vw;--rot:-1.5deg" data-in="0.20" data-out="0.30"><div class="tag-card"><div class="nm">Malus domestica <b>'Topaz'</b></div><div class="sk">Jabloň</div><div class="meta">60–140 cm</div><div class="pr">od 13,90 €<small>ZA KS S DPH</small></div></div></div>
+
+    <!-- 02 irrigation -->
+    <div class="cap c-ch right" data-in="0.42" data-out="0.63">
+      <span class="chapter-no">02 · Závlahy</span>
+      <h2 class="display" data-split>Voda presne tam,<br>kde ju <em>záhrada</em> chce.</h2>
+      <p class="lead">Navrhneme rozvody, vykopeme ryhy a osadíme výsuvné postrekovače aj kvapkovú závlahu. Trávnik sa polieva sám – aj keď ste na dovolenke.</p>
+      <div class="chips"><span class="chip">Výsuvné postrekovače</span><span class="chip">Kvapková závlaha</span><span class="chip">Riadenie po zónach</span></div>
+    </div>
+
+    <!-- 03 realizations -->
+    <div class="cap c-ch" data-in="0.655" data-out="0.86">
+      <span class="chapter-no">03 · Realizácie</span>
+      <h2 class="display" data-split>Celá záhrada<br>od <em>jedného</em> dodávateľa.</h2>
+      <p class="lead">Terén, závlaha, trávnik, živé ploty aj stromy. Cenu za celú zákazku vám povieme vopred, ešte pred začatím prác.</p>
+      <div class="chips"><span class="chip">Zemné práce</span><span class="chip">Trávnik</span><span class="chip">Živé ploty</span><span class="chip">Solitéry</span></div>
+    </div>
+
+    <!-- finale -->
+    <div class="cap c-final" data-in="0.885" data-out="9">
+      <div class="eyebrow" style="justify-content:center">Kráľová pri Senci · Senec · Bernolákovo · Bratislava</div>
+      <h2 class="display" data-split>Hotovo. <em>Teraz</em><br>tá vaša.</h2>
+      <p class="lead">Zavolajte, prídeme na obhliadku a cenu potvrdíme vopred.</p>
+      <div class="acts">
+        <a class="btn solid" href="tel:+421905394699">Zavolať 0905 394 699</a>
+        <a class="btn" href="#sluzby">Pozrieť služby</a>
+      </div>
+    </div>
+
+    <button class="skip" id="skip">Preskočiť film ↓</button>
+    <div class="hud" id="hud">
+      <span class="scene" id="scene">Scéna 00 · Úvod</span>
+      <div class="bar"><i id="bar"></i><b style="left:12%"></b><b style="left:41%"></b><b style="left:65%"></b><b style="left:88%"></b></div>
+      <span class="tc" id="tc">00:00:00</span>
+    </div>
+  </div>
+</section>
+
+<main data-content></main>
+<a class="draft-note" href="index.html">Návrh · Variant 1 / 3 – Film</a>
+
+<script src="assets/content.js"></script>
+<script type="module">
+import * as THREE from 'three';
+const K = window.KrizanKit(THREE);
+const { PAL, kf, range, clamp, lerp, ease } = K;
+
+const film = document.getElementById('film');
+const stage = film.querySelector('.stage');
+const canvas = stage.querySelector('canvas');
+const scroll = K.scroller();
+const caps = K.captions(stage);
+K.revealOnEnter();
+document.getElementById('skip').onclick = () => scroll.to('#sluzby');
+
+/* ---------- renderer / scene ---------- */
+const renderer = K.makeRenderer(canvas, { exposure: 1.02 });
+const scene = new THREE.Scene();
+const bgA = new THREE.Color(PAL.vapenec), bgB = new THREE.Color('#f0d9b4');
+scene.background = bgA.clone();
+scene.fog = new THREE.Fog(PAL.vapenec, 3, 8);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 400);
+K.fit(renderer, camera, stage);
+const { hemi, sun } = K.sunLight(scene, { pos: [12, 18, 10], size: 22, intensity: 2.7 });
+const sunOffset = new THREE.Vector3(10, 16, 9);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), K.mat(PAL.ground, { flatShading: false, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+scene.add(ground);
+
+/* ---------- nursery (chapter 1) ---------- */
+const R = K.rng(4);
+const hero = K.potted(K.makeThuja({ h: 1.7, r: 0.3, seed: 2 }), { r: 0.25, h: 0.36 });
+scene.add(hero);
+
+const nursery = new THREE.Group(); scene.add(nursery);
+const makers = [
+  () => K.makeThuja({ h: 1.2 + R() * 0.6, r: 0.23, seed: Math.floor(R() * 6) }),
+  () => K.makeLaurel({ h: 0.8, w: 0.7, seed: Math.floor(R() * 60) }),
+  () => K.makeSpruce({ h: 1.3, r: 0.46, seed: Math.floor(R() * 60) }),
+  () => K.makeTree({ h: 2.6, crown: 0.75, kind: 'birch', seed: Math.floor(R() * 60) }),
+  () => K.makeTree({ h: 2.2, crown: 0.62, kind: 'globe', seed: Math.floor(R() * 60) }),
+  () => K.makeTree({ h: 1.7, crown: 0.55, kind: 'apple', seed: Math.floor(R() * 60) }),
+];
+const mat = K.mat('#3b382f', { roughness: 1 });
+for (let row = 0; row < 5; row++) {
+  const z = -2.4 - row * 1.9;
+  const strip = new THREE.Mesh(new THREE.PlaneGeometry(15, 1.15), mat);
+  strip.rotation.x = -Math.PI / 2; strip.position.set(0, 0.005, z); strip.receiveShadow = true;
+  nursery.add(strip);
+  for (let c = -6; c <= 6; c++) {
+    if (R() < 0.08) continue;
+    const kind = (row + (c > 0 ? 1 : 0) * 2 + (c > 3 ? 1 : 0)) % makers.length;
+    const p = K.potted(makers[kind](), { r: kind >= 3 ? 0.24 : 0.2, h: 0.3 });
+    p.position.set(c * 1.12 + (R() - 0.5) * 0.12, 0, z + (R() - 0.5) * 0.15);
+    p.rotation.y = R() * 6.28;
+    nursery.add(p);
+  }
+}
+// a few free-standing balled trees at the nursery edge
+for (let i = 0; i < 6; i++) {
+  const t = K.makeTree({ h: 4 + R() * 1.5, crown: 1.2, kind: i % 2 ? 'birch' : 'round', seed: 300 + i });
+  t.position.set(-11 - R() * 4, 0, -2 - i * 2.2); nursery.add(t);
+}
+
+/* ---------- garden plot (chapters 2 + 3) ---------- */
+const P = new THREE.Vector3(30, 0, 0);
+const plot = new THREE.Group(); plot.position.copy(P); scene.add(plot);
+const soil = new THREE.Mesh(new THREE.BoxGeometry(24, 0.04, 16), K.mat(PAL.soil, { roughness: 1 }));
+soil.position.y = 0.0; soil.receiveShadow = true; plot.add(soil);
+
+const mounds = [];
+for (let i = 0; i < 9; i++) {
+  const s = 0.8 + R() * 1.4;
+  const m = new THREE.Mesh(K.jitter(new THREE.SphereGeometry(s, 9, 5, 0, Math.PI * 2, 0, Math.PI / 2), s * 0.25, 70 + i, 0.4), K.mat(PAL.soil, { roughness: 1 }));
+  m.position.set((R() - 0.5) * 18, 0, 1 + (R() - 0.3) * 8);
+  m.scale.y = 0.45; m.userData.s = 0.45;
+  m.castShadow = m.receiveShadow = true;
+  plot.add(m); mounds.push(m);
+}
+const house = K.makeHouse({ w: 9, d: 5, h: 3.1 }); house.position.set(0, 0, -5.3); plot.add(house);
+const fences = [
+  K.makeFence(new THREE.Vector3(-12, 0, -8), new THREE.Vector3(12, 0, -8)),
+  K.makeFence(new THREE.Vector3(-12, 0, -8), new THREE.Vector3(-12, 0, 8)),
+  K.makeFence(new THREE.Vector3(12, 0, -8), new THREE.Vector3(12, 0, 8)),
+  K.makeFence(new THREE.Vector3(-12, 0, 8), new THREE.Vector3(-1.4, 0, 8)),
+  K.makeFence(new THREE.Vector3(1.4, 0, 8), new THREE.Vector3(12, 0, 8)),
+];
+fences.forEach((f) => plot.add(f));
+const valve = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.14, 0.36), K.mat(PAL.smaragd)); valve.position.set(9.6, 0.07, -2.4); plot.add(valve);
+
+const V = (x, z, y = 0.04) => new THREE.Vector3(x, y, z);
+const pipePaths = [
+  [V(9.6, -2.4), V(9.6, 5.6), V(-8, 5.6), V(-8, 0.8)],
+  [V(9.6, 0.8), V(8, 0.8)],
+];
+const trenches = pipePaths.map((pts) => { const t = K.makePipe(pts, { r: 0.2, radial: 4, color: PAL.soilDark }); t.scale.y = 0.18; t.castShadow = false; t.receiveShadow = true; plot.add(t); return t; });
+const pipes = pipePaths.map((pts) => { const t = K.makePipe(pts.map((v) => v.clone().setY(0.06)), { r: 0.045, color: '#20221c' }); plot.add(t); return t; });
+const drip = [
+  [V(-11, -7.2, .08), V(-11, 7.1, .08), V(-1.9, 7.1, .08)],
+  [V(11, -7.2, .08), V(11, 7.1, .08), V(1.9, 7.1, .08)],
+].map((pts) => { const d = K.makePipe(pts, { r: 0.025, color: '#4a3a2a' }); plot.add(d); return d; });
+
+const lawn = K.makeLawn(23.2, 15.2); lawn.position.y = 0.01; plot.add(lawn);
+const tufts = K.makeTufts(22, 14, 1800); tufts.position.y = 0.06; tufts.visible = false; plot.add(tufts);
+const stones = K.makeStones(new THREE.Vector3(0, 0.06, 7.4), new THREE.Vector3(-1.2, 0.06, 0.4), 7);
+stones.position.y = 0.06; stones.visible = false; plot.add(stones);
+
+const sprinklers = [[-8, 5.6], [-2.7, 5.6], [2.7, 5.6], [8, 5.6], [-8, 0.8], [8, 0.8]].map(([x, z], i) => {
+  const s = K.makeSprinkler({ scale: 1.6 });
+  s.position.set(x, 0.06, z); plot.add(s);
+  const center = Math.atan2(0 - x, 3.2 - z);
+  const spray = K.makeSpray({ count: 520, arc: [center - 1.05, center + 1.05], speed: 5.2, elev: 0.55, gravity: 4.6, size: 0.075, sweep: 0.8 + i * 0.07 });
+  scene.add(spray);
+  return { s, spray, origin: new THREE.Vector3(P.x + x, 0.3, P.z + z) };
+});
+
+const hedges = [
+  K.makeHedge(V(-11.4, -7.4, 0), V(-11.4, 7.5, 0), { seed: 1 }),
+  K.makeHedge(V(11.4, -7.4, 0), V(11.4, 7.5, 0), { seed: 2 }),
+  K.makeHedge(V(-11.1, 7.5, 0), V(-1.7, 7.5, 0), { seed: 3 }),
+  K.makeHedge(V(1.7, 7.5, 0), V(11.1, 7.5, 0), { seed: 4 }),
+];
+hedges.forEach((h) => { h.userData.setGrow(0); plot.add(h); });
+
+const solitaires = [
+  [K.makeTree({ h: 5.2, crown: 1.5, kind: 'birch', seed: 21 }), -7.2, -1.6, 0.0],
+  [K.makeTree({ h: 4.2, crown: 1.2, kind: 'globe', seed: 22 }), 6.4, 2.6, 0.12],
+  [K.makeTree({ h: 3.0, crown: 1.05, kind: 'apple', seed: 23 }), -5.8, 4.2, 0.24],
+  [K.makeSpruce({ h: 3.4, r: 1.0, seed: 24 }), 8.6, -4.6, 0.36],
+  [K.makeTree({ h: 4.4, crown: 1.3, kind: 'birch', seed: 25 }), -9.2, -5.6, 0.48],
+  [K.makeLaurel({ h: 1.2, w: 1.0, seed: 26 }), 3.8, -2.2, 0.6],
+  [K.makeLaurel({ h: 1.1, w: 0.9, seed: 27 }), 5.3, -2.1, 0.68],
+  [K.makeLaurel({ h: 1.0, w: 0.9, seed: 28 }), -4.6, -2.2, 0.76],
+].map(([o, x, z, d]) => { o.position.set(x, 0.06, z); o.scale.setScalar(0.0001); o.visible = false; plot.add(o); return { o, d }; });
+
+// distant scenery so the horizon isn't empty
+for (let i = 0; i < 40; i++) {
+  const a = R() * Math.PI * 2, r = 55 + R() * 60;
+  const t = R() < 0.5 ? K.makeTree({ h: 6 + R() * 4, crown: 2.2, kind: 'round', seed: 500 + i }) : K.makeSpruce({ h: 7 + R() * 3, r: 2, seed: 600 + i });
+  t.position.set(15 + Math.cos(a) * r, 0, Math.sin(a) * r * 0.7 - 20);
+  scene.add(t);
+}
+
+/* ---------- camera path ---------- */
+const CAM = [
+  [0.00, [1.1, 1.3, 3.7]], [0.06, [-1.2, 1.55, 3.4]], [0.12, [-2.8, 2.5, 5.2]], [0.22, [-7.5, 6.6, 9.5]],
+  [0.30, [5.5, 4.3, 4.2]], [0.37, [16, 16, 19]], [0.44, [21, 11.5, 18]], [0.52, [35.5, 4.6, 7.6]],
+  [0.585, [36.8, 0.95, 7.0]], [0.64, [23.5, 3.2, 14.5]], [0.74, [15.5, 7.5, 10.5]], [0.84, [45, 9.5, 17]],
+  [0.94, [31, 31, 23]], [1.00, [27.5, 35, 21]],
+];
+const LOOK = [
+  [0.00, [-0.95, 1.0, 0]], [0.06, [-1.0, 1.05, -0.3]], [0.12, [0, 0.9, -1]], [0.22, [0, 0.5, -4.5]],
+  [0.30, [-1, 0.6, -5.5]], [0.37, [26, 0, 0]], [0.44, [30, 0, 2]], [0.52, [30, 0.2, 3]],
+  [0.585, [29.5, 0.8, 2.6]], [0.64, [30, 1, 2]], [0.74, [28, 1.2, 0]], [0.84, [30, 1, 0]],
+  [0.94, [30, 0, -6.5]], [1.00, [30, 0, -7]],
+];
+const FOG = [[0, [2.6, 7.5]], [0.08, [3.5, 11]], [0.22, [18, 70]], [0.36, [40, 120]], [1, [60, 170]]];
+
+/* ---------- HUD ---------- */
+const veils = { l: stage.querySelector('.veil.l'), r: stage.querySelector('.veil.r'), c: stage.querySelector('.veil.c') };
+const hud = { scene: document.getElementById('scene'), tc: document.getElementById('tc'), bar: document.getElementById('bar'), el: document.getElementById('hud') };
+const scenes = [[0, 'Scéna 00 · Úvod'], [0.12, 'Scéna 01 · Predaj stromov'], [0.33, 'Prelet · Kráľová pri Senci'], [0.41, 'Scéna 02 · Závlahy'], [0.65, 'Scéna 03 · Realizácie'], [0.88, 'Koniec · Vaša záhrada']];
+const vis = (p, a, b, f = 0.03) => Math.min(range(p, a, a + f), 1 - range(p, b - f, b));
+const pad = (n) => String(Math.floor(n)).padStart(2, '0');
+
+/* ---------- loop ---------- */
+let pS = 0, last = performance.now();
+const tmp = new THREE.Vector3(), look = new THREE.Vector3();
+const sunA = new THREE.Color('#fff1d6'), sunB = new THREE.Color('#ffbf78');
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  scroll.raf(now);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const pT = scroll.progress(film);
+  pS = K.damp(pS, pT, 7, dt);
+  const p = pS, t = now / 1000;
+
+  // camera
+  const c = [...kf(p, CAM)], l = [...kf(p, LOOK)];
+  if (camera.aspect < 1) { if (p < 0.12) l[0] *= 0.1; l[1] -= 0.25; for (let i = 0; i < 3; i++) c[i] = l[i] + (c[i] - l[i]) * 1.45; }
+  const sway = 1 - range(p, 0.5, 0.6) * 0.6;
+  camera.position.set(c[0] + Math.sin(t * 0.35) * 0.06 * sway, c[1] + Math.sin(t * 0.5) * 0.04 * sway, c[2]);
+  look.set(...l);
+  camera.lookAt(look);
+  camera.fov = kf(p, [[0, 34], [0.2, 38], [0.585, 44], [0.64, 38], [1, 36]]);
+  camera.updateProjectionMatrix();
+
+  // atmosphere
+  const fog = kf(p, FOG); scene.fog.near = fog[0]; scene.fog.far = fog[1];
+  const gold = range(p, 0.74, 0.92);
+  scene.background.copy(bgA).lerp(bgB, gold * 0.7); scene.fog.color.copy(scene.background);
+  sun.color.copy(sunA).lerp(sunB, gold);
+  sun.intensity = lerp(2.7, 2.3, gold);
+  sunOffset.set(lerp(10, -14, gold), lerp(16, 11, gold), lerp(9, 6, gold));
+  sun.target.position.copy(look); sun.position.copy(look).add(sunOffset);
+  hemi.intensity = lerp(1.1, 0.85, gold);
+
+  // chapter 1: hero spins
+  hero.rotation.y = t * 0.25 + p * 6;
+
+  // chapter 2: earthworks, pipes, sprinklers, lawn
+  const level = range(p, 0.38, 0.45);
+  mounds.forEach((m, i) => { m.scale.y = Math.max(0.001, m.userData.s * (1 - ease.inOut(clamp(level * 1.4 - i * 0.04)))); m.visible = m.scale.y > 0.01; });
+  trenches.forEach((tr, i) => tr.userData.setDraw(range(p, 0.43 + i * 0.03, 0.5 + i * 0.02)));
+  pipes.forEach((pp, i) => pp.userData.setDraw(range(p, 0.455 + i * 0.03, 0.53 + i * 0.01)));
+  const pop = range(p, 0.53, 0.56);
+  const rate = range(p, 0.548, 0.565) * (1 - range(p, 0.9, 0.99) * 0.7);
+  sprinklers.forEach((s) => { s.s.userData.setPop(pop); s.spray.userData.update(dt, rate, s.origin); });
+  const roll = range(p, 0.555, 0.63);
+  lawn.userData.setRoll(ease.inOut(roll));
+  tufts.visible = roll > 0.98;
+  stones.visible = roll > 0.98;
+
+  // chapter 3: drip line, hedge, trees, golden hour
+  drip.forEach((d) => d.userData.setDraw(range(p, 0.64, 0.69)));
+  hedges.forEach((h, i) => h.userData.setGrow(range(p, 0.66 + i * 0.012, 0.74 + i * 0.012)));
+  solitaires.forEach(({ o, d }) => {
+    const k = range(p, 0.7 + d * 0.1, 0.75 + d * 0.1);
+    o.visible = k > 0; o.scale.setScalar(Math.max(0.0001, ease.outBack(k)));
+  });
+
+  // captions & HUD
+  caps(p);
+  veils.l.style.opacity = Math.max(vis(p, -1, 0.095), vis(p, 0.13, 0.31), vis(p, 0.655, 0.86)) * 0.95;
+  veils.r.style.opacity = vis(p, 0.42, 0.63) * 0.95;
+  veils.c.style.opacity = vis(p, 0.885, 9) * 0.85;
+  let sc = scenes[0][1]; for (const [a, s] of scenes) if (p >= a) sc = s;
+  if (hud.scene.textContent !== sc) hud.scene.textContent = sc;
+  const secs = p * 134;
+  hud.tc.textContent = `00:${pad(secs / 60)}:${pad(secs % 60)}`;
+  hud.bar.style.width = (p * 100).toFixed(2) + '%';
+  hud.el.style.opacity = p > 0.995 ? 0 : 1;
+
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+requestAnimationFrame(() => document.getElementById('loader').classList.add('done'));
+</script>
+</body>
+</html>

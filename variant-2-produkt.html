@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAMA Križan – Variant 2 · Produktový film</title>
+<meta name="claude:search" content="A dark, product-film style landing page for a garden company with scroll-driven 3D acts: a sprinkler exploded view, a species carousel with a height ruler, and a garden diorama. Below are services, a hedge calculator, plant catalog, FAQ and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  :root { --bg: #12110e; --fg: #efe6d3; --muted: #9c9483; --line: rgba(239,230,211,.18); --accent: var(--klas); --accent-fg: #12110e; }
+  #film { height: 1200vh; }
+  .stage { background: radial-gradient(ellipse 70% 60% at 50% 55%, var(--glow, #26302b) 0%, #12110e 70%); }
+  .grain { position: absolute; inset: -50%; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1s steps(6) infinite; }
+  @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); } }
+  .lb { position: absolute; left: 0; right: 0; height: 50vh; background: #050504; z-index: 5; transition: height 1.8s cubic-bezier(.7,0,.2,1) .3s; pointer-events: none; }
+  .lb.t { top: 0; } .lb.b { bottom: 0; }
+  body.ready .lb { height: 6.5vh; }
+  .veil-c { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 55% 45% at 50% 50%, rgba(10,9,7,.82), rgba(10,9,7,0) 75%); }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgba(0,0,0,.55)); }
+
+  .act { left: 50%; top: 50%; translate: -50% -50%; text-align: center; white-space: nowrap; }
+  .act .mono { color: var(--klas); letter-spacing: .5em; }
+  .act h2 { font-size: clamp(64px, 11vw, 180px); margin: 10px 0 0; font-weight: 800; letter-spacing: -.035em; }
+
+  .c-hero { left: var(--pad); bottom: 13vh; max-width: 40rem; }
+  .c-hero h1 { font-size: clamp(48px, 6.6vw, 104px); margin: 16px 0 20px; }
+  .c-hero .acts { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .c-side { left: var(--pad); top: 50%; translate: 0 -50%; max-width: 30rem; }
+  .c-side.right { left: auto; right: var(--pad); }
+  .c-side h3 { font-size: clamp(34px, 3.8vw, 60px); margin: 14px 0 16px; }
+  .c-side .chapter-no { color: var(--klas); }
+
+  /* exploded-view labels */
+  svg.leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  svg.leaders line { stroke: rgba(242,196,107,.75); stroke-width: 1; }
+  svg.leaders circle { fill: #f2c46b; }
+  .lbl { position: absolute; top: 0; left: 0; width: 250px; pointer-events: none; opacity: 0; }
+  .lbl b { display: block; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+  .lbl span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+  .lbl i { font-style: normal; font-family: var(--font-mono); font-size: 10.5px; color: var(--klas); letter-spacing: .12em; }
+
+  /* species */
+  .species { left: var(--pad); top: 50%; translate: 0 -50%; max-width: 34rem; }
+  .species .latin { font-size: clamp(44px, 5.4vw, 88px); line-height: .95; display: block; margin: 12px 0 6px; color: var(--fg); }
+  .species .latin b { font-family: var(--font-display); font-style: normal; font-weight: 700; color: var(--klas); }
+  .species .sk { font-size: 18px; color: var(--muted); }
+  .species .spec { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 28px; margin-top: 26px; justify-content: start; }
+  .species .spec div { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .species .spec strong { display: block; font-family: var(--font-display); font-size: 26px; letter-spacing: -.02em; text-transform: none; color: var(--fg); font-weight: 700; }
+  .ruler { position: absolute; top: 0; left: 0; width: 1px; background: rgba(239,230,211,.55); pointer-events: none; opacity: 0; }
+  .ruler::before, .ruler::after { content: ""; position: absolute; left: -6px; width: 13px; height: 1px; background: inherit; }
+  .ruler::before { top: 0; } .ruler::after { bottom: 0; }
+  .ruler span { position: absolute; left: 14px; top: 50%; translate: 0 -50%; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; white-space: nowrap; color: var(--fg); }
+  .calc { right: var(--pad); bottom: 14vh; text-align: right; }
+  .calc .eq { font-size: clamp(40px, 5vw, 80px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .calc .eq em { font-style: normal; color: var(--klas); }
+
+  .steps { right: var(--pad); top: 50%; translate: 0 -50%; width: 300px; }
+  .steps ol { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: s; }
+  .steps li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 18px; opacity: .3; transition: opacity .5s; }
+  .steps li::before { counter-increment: s; content: "0" counter(s); font-family: var(--font-mono); font-size: 11px; color: var(--muted); width: 26px; }
+  .steps li span { flex: 1; }
+  .steps li .ok { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; color: transparent; transition: all .5s; }
+  .steps li.on { opacity: 1; } .steps li.on .ok { background: var(--klas); border-color: var(--klas); color: #12110e; }
+
+  .c-final { left: 50%; top: 50%; translate: -50% -50%; text-align: center; width: min(92vw, 62rem); }
+  .c-final h2 { font-size: clamp(48px, 7.6vw, 124px); margin: 14px 0 18px; }
+  .c-final .lead { margin: 0 auto; }
+  .c-final .acts { display: flex; gap: 10px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+
+  .hud { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(6.5vh + 14px); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); pointer-events: none; z-index: 6; }
+  .hud .acts-nav { display: flex; gap: 22px; }
+  .hud .acts-nav span.on { color: var(--klas); }
+  .site-head { top: 6.5vh; transition: top .6s cubic-bezier(.7,0,.2,1), background .4s; }
+  body.past-film .site-head { top: 0; }
+  .site-head .logo { color: var(--fg); }
+  .btn { border-color: var(--fg); color: var(--fg); }
+  .btn.solid { color: #12110e; }
+  .section, .foot { background: #12110e; }
+  .tag-card { background: #1d1b16; color: var(--fg); box-shadow: 0 0 0 1px rgba(239,230,211,.12); }
+  .tag-card::before { background: #12110e; box-shadow: inset 0 0 0 1.5px rgba(239,230,211,.3); }
+  .tag-card .sk, .tag-card .meta, .tag-card .pr small { color: var(--muted); }
+  .tag-card .meta { border-color: var(--line); }
+  .tag-card .nm b { color: var(--klas); }
+  .draft-note { background: var(--klas); color: #12110e; }
+
+  @media (max-width: 760px) {
+    .c-side, .c-side.right, .species { left: var(--pad); right: var(--pad); top: auto; bottom: 12vh; translate: none; }
+    .lbl, svg.leaders, .steps { display: none; }
+    .act h2 { font-size: 15vw; }
+    .species { bottom: 15vh; }
+    .species .latin { font-size: 40px; }
+    .species .spec { gap: 4px 16px; margin-top: 16px; }
+    .species .spec strong { font-size: 19px; }
+    .ruler, .hud .acts-nav { display: none; }
+    .calc { left: var(--pad); right: var(--pad); }
+    .calc .eq { font-size: 34px; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="assets/kit.js"></script>
+</head>
+<body class="theme-dark">
+<header class="site-head">
+  <a class="logo" href="index.html" aria-label="DAMA Križan – domov">
+    <svg viewBox="-10 -30 420 190" role="img" aria-hidden="true"><g fill="currentColor"><path fill-rule="evenodd" d="M0 0H40C73 0 94 20 94 50S73 100 40 100H0ZM16 16H40C62 16 77 30 77 50S62 84 40 84H16Z"/><path transform="translate(106)" d="M0 100 37 0H55L92 100H74L46 22 18 100Z"/><path transform="translate(210)" d="M0 100V0H18L51 57 84 0H102V100H85V33L57 82H45L17 33V100Z"/><path transform="translate(324)" d="M0 100 37 0H55L92 100H74L46 22 18 100Z"/></g><g transform="translate(0 132)" fill="none" stroke="currentColor" stroke-width="5.5"><path d="M2.75 0V34M2.75 21 24 0M9.5 14.5 25 34"/><path transform="translate(80)" d="M2.75 34V2.75H15a8.6 8.6 0 0 1 0 17.2H2.75M13 19.95 24 34"/><path transform="translate(158)" d="M2.75 0V34"/><g transform="translate(212)"><path d="M0 2.75H21L0 31.25H21"/><path d="M4.5-12.5 10.5-5.5 16.5-12.5"/></g><path transform="translate(290)" d="M0 34 11.5 0 23 34"/><path transform="translate(369)" d="M2.75 34V2.75L21.25 31.25V0"/></g></svg>
+    <span class="tag">Škôlka · závlahy · realizácie</span>
+  </a>
+  <div class="head-actions">
+    <a class="btn sm" href="#kontakt">Cenová ponuka</a>
+    <a class="btn sm solid" href="tel:+421905394699"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0905 394 699</a>
+  </div>
+</header>
+
+<section class="film" id="film">
+  <div class="stage" id="stage">
+    <canvas></canvas>
+    <svg class="leaders" id="leaders"></svg>
+    <div class="vignette"></div><div class="veil-c" id="veilC"></div>
+
+    <!-- ACT I -->
+    <div class="cap c-hero" data-in="-1" data-out="0.06">
+      <div class="eyebrow">DAMA Križan <i>·</i> Kráľová pri Senci</div>
+      <h1 class="display" data-split>Záhrada<br>ako z <em>filmu.</em></h1>
+      <p class="lead">Závlahy, dreviny z vlastnej škôlky a realizácie záhrad. Tri veci, jeden dodávateľ – a cena vopred.</p>
+      <div class="acts"><a class="btn solid" href="tel:+421905394699">Zavolať 0905 394 699</a><a class="btn" href="#sluzby">Služby</a></div>
+    </div>
+    <div class="cap act" data-in="0.065" data-out="0.12" data-fade="0.02"><div class="mono">Akt I</div><h2 class="display" data-split>Závlahy</h2></div>
+    <div class="cap c-side right" data-in="0.12" data-out="0.19">
+      <span class="chapter-no">Výsuvný postrekovač</span>
+      <h3 class="display" data-split>Pod trávnikom neviditeľný. Keď treba, <em>vystúpi.</em></h3>
+      <p class="lead">Telo je zapustené v zemi. Tlak vody vysunie hlavu nad trávu, po polievaní sa sama stiahne späť – kosačke neprekáža.</p>
+    </div>
+    <div class="lbl" data-part="0" data-a="0.2" data-b="0.3"><i>01</i><b>Rotačná hlava s tryskou</b><span>Dostrek a výseč nastavíme presne podľa tvaru trávnika.</span></div>
+    <div class="lbl" data-part="1" data-a="0.21" data-b="0.3"><i>02</i><b>Výsuvná trubica</b><span>Pri polievaní vystúpi nad trávu.</span></div>
+    <div class="lbl" data-part="2" data-a="0.22" data-b="0.3"><i>03</i><b>Vratná pružina</b><span>Po vypnutí vody stiahne hlavu späť pod zem.</span></div>
+    <div class="lbl" data-part="3" data-a="0.23" data-b="0.3"><i>04</i><b>Telo v zemi</b><span>Pripojené na rozvod v ryhe, ktorú vykopeme my.</span></div>
+    <div class="lbl" data-part="4" data-a="0.24" data-b="0.3"><i>05</i><b>Filter</b><span>Zachytí nečistoty, aby sa tryska neupchala.</span></div>
+    <div class="cap c-side" data-in="0.31" data-out="0.37">
+      <span class="chapter-no">Automatická závlaha</span>
+      <h3 class="display" data-split>Trávnik sa polieva <em>sám.</em></h3>
+      <p class="lead">Navrhneme rozvody po zónach, osadíme postrekovače a kvapkovú závlahu k živým plotom. Vy si len užívate záhradu.</p>
+    </div>
+
+    <!-- ACT II -->
+    <div class="cap act" data-in="0.385" data-out="0.43" data-fade="0.02"><div class="mono">Akt II</div><h2 class="display" data-split>Predaj stromov</h2></div>
+    <div class="cap species" data-in="0.435" data-out="0.5">
+      <span class="chapter-no" style="color:var(--klas)">Zo škôlky · 01</span>
+      <span class="latin">Thuja occidentalis <b>'Smaragd'</b></span>
+      <span class="sk">Tuja západná – klasika na živý plot</span>
+      <div class="spec"><div>Výška<strong>80–180 cm</strong></div><div>Hustota<strong>3 ks/bm</strong></div><div>Cena s DPH<strong>od 11,90 €</strong></div></div>
+    </div>
+    <div class="cap species" data-in="0.5" data-out="0.565">
+      <span class="chapter-no" style="color:var(--klas)">Zo škôlky · 02</span>
+      <span class="latin">Thuja occidentalis <b>'Brabant'</b></span>
+      <span class="sk">Tuja západná – rýchlo rastie, širší habitus</span>
+      <div class="spec"><div>Výška<strong>40–250 cm</strong></div><div>Hustota<strong>2,5 ks/bm</strong></div><div>Cena s DPH<strong>od 5,99 €</strong></div></div>
+    </div>
+    <div class="cap species" data-in="0.565" data-out="0.63">
+      <span class="chapter-no" style="color:var(--klas)">Zo škôlky · 03</span>
+      <span class="latin">Prunus laurocerasus <b>'Novita'</b></span>
+      <span class="sk">Vavrínovec lekársky – stálezelený, lesklé listy</span>
+      <div class="spec"><div>Výška<strong>60–125 cm</strong></div><div>Hustota<strong>2 ks/bm</strong></div><div>Cena s DPH<strong>od 16,90 €</strong></div></div>
+    </div>
+    <div class="ruler" id="ruler"><span id="rulerTxt">80–180 cm</span></div>
+    <div class="cap calc" data-in="0.645" data-out="0.715">
+      <div class="mono" style="color:var(--muted)">Živý plot · Thuja 'Smaragd'</div>
+      <div class="eq">10 m × 3 ks = <em>30 ks</em></div>
+      <p class="lead" style="margin:14px 0 0 auto">Dovezieme, vysadíme a zalejeme. Presnú cenu potvrdíme po obhliadke.</p>
+    </div>
+
+    <!-- ACT III -->
+    <div class="cap act" data-in="0.725" data-out="0.77" data-fade="0.02"><div class="mono">Akt III</div><h2 class="display" data-split>Realizácie</h2></div>
+    <div class="cap c-side" data-in="0.775" data-out="0.915">
+      <span class="chapter-no">Záhrada na kľúč</span>
+      <h3 class="display" data-split>Od holej zeme po <em>hotovú</em> záhradu.</h3>
+      <p class="lead">Celá záhrada od jedného dodávateľa. Cenu za zákazku povieme vopred, ešte pred začatím prác.</p>
+    </div>
+    <div class="cap steps" data-in="0.775" data-out="0.915">
+      <div class="mono" style="color:var(--muted)">Postup realizácie</div>
+      <ol id="steps">
+        <li data-at="0.79"><span>Zemné práce</span><i class="ok">✓</i></li>
+        <li data-at="0.815"><span>Rozvody závlahy</span><i class="ok">✓</i></li>
+        <li data-at="0.84"><span>Trávnik</span><i class="ok">✓</i></li>
+        <li data-at="0.86"><span>Živé ploty</span><i class="ok">✓</i></li>
+        <li data-at="0.88"><span>Stromy a solitéry</span><i class="ok">✓</i></li>
+      </ol>
+    </div>
+    <div class="cap c-final" data-in="0.925" data-out="9">
+      <div class="eyebrow" style="justify-content:center">Kráľová pri Senci · Senec · Bernolákovo · Bratislava</div>
+      <h2 class="display" data-split>Vaša záhrada.<br><em>Ďalší film.</em></h2>
+      <p class="lead">Zavolajte, prídeme na obhliadku a cenu potvrdíme vopred.</p>
+      <div class="acts"><a class="btn solid" href="tel:+421905394699">Zavolať 0905 394 699</a><a class="btn" href="#sluzby">Pozrieť služby</a></div>
+    </div>
+
+    <div class="hud"><span class="acts-nav" id="actsNav"><span>I · Závlahy</span><span>II · Stromy</span><span>III · Realizácie</span></span><span id="tc">00:00</span></div>
+    <div class="grain"></div>
+    <div class="lb t"></div><div class="lb b"></div>
+  </div>
+</section>
+
+<main data-content></main>
+<a class="draft-note" href="index.html">Návrh · Variant 2 / 3 – Produktový film</a>
+
+<script src="assets/content.js"></script>
+<script type="module">
+import * as THREE from 'three';
+const K = window.KrizanKit(THREE);
+const { PAL, kf, range, clamp, lerp, ease } = K;
+
+const film = document.getElementById('film');
+const stage = document.getElementById('stage');
+const canvas = stage.querySelector('canvas');
+const scroll = K.scroller();
+const caps = K.captions(stage);
+K.revealOnEnter();
+
+const renderer = K.makeRenderer(canvas, { alpha: true, exposure: 1.1 });
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 200);
+K.fit(renderer, camera, stage);
+
+/* ---------- lights: warm key, cool rim ---------- */
+scene.add(new THREE.HemisphereLight('#c9d6d0', '#1a1712', 0.5));
+const key = new THREE.SpotLight('#ffe2b0', 260, 40, Math.PI / 6, 0.6, 1.6);
+key.position.set(5, 9, 7); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0003;
+scene.add(key, key.target);
+const rim = new THREE.DirectionalLight('#bcd8ff', 2.2); rim.position.set(-6, 5, -8); scene.add(rim);
+const fill = new THREE.DirectionalLight('#f2c46b', 0.5); fill.position.set(-6, 1, 6); scene.add(fill);
+
+/* ---------- helpers ---------- */
+function strataTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const x = c.getContext('2d'), R = K.rng(9);
+  const bands = [[0, 0.06, '#6f8a2f'], [0.06, 0.38, '#3a2a1d'], [0.38, 0.72, '#6a4d31'], [0.72, 1, '#4d4740']];
+  for (const [a, b, col] of bands) { x.fillStyle = col; x.fillRect(0, a * 512, 512, (b - a) * 512); }
+  for (let i = 0; i < 2600; i++) {
+    const y = R() * 512, band = y / 512;
+    x.fillStyle = band < 0.06 ? 'rgba(160,190,80,.5)' : band < 0.72 ? `rgba(${R() < 0.5 ? '20,14,8' : '140,110,70'},.35)` : `rgba(${150 + R() * 60},${140 + R() * 50},${120 + R() * 40},.55)`;
+    const r = band > 0.72 ? 2 + R() * 7 : 1 + R() * 2;
+    x.beginPath(); x.arc(R() * 512, y, r, 0, 7); x.fill();
+  }
+  for (let i = 0; i < 160; i++) { x.strokeStyle = 'rgba(120,160,60,.8)'; x.lineWidth = 2; const px = R() * 512; x.beginPath(); x.moveTo(px, 30); x.lineTo(px + (R() - 0.5) * 8, 4 + R() * 12); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const strata = strataTexture();
+function contactShadow(r, o = 0.7) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, `rgba(0,0,0,${o})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; return m;
+}
+
+/* =========================================================
+   ACT I – sprinkler in a soil cut-away, exploded view
+   ========================================================= */
+const act1 = new THREE.Group(); scene.add(act1);
+const puck = new THREE.Group(); act1.add(puck);
+const PR = 1.9, PH = 2.4;
+const side = new THREE.Mesh(new THREE.CylinderGeometry(PR, PR, PH, 64, 1, true, Math.PI / 2, Math.PI), new THREE.MeshStandardMaterial({ map: strata, roughness: 1, side: THREE.DoubleSide }));
+side.position.y = -PH / 2;
+const cut = new THREE.Mesh(new THREE.PlaneGeometry(PR * 2, PH), new THREE.MeshStandardMaterial({ map: strata, roughness: 1 }));
+cut.position.set(0, -PH / 2, 0);
+const top = new THREE.Mesh(new THREE.CircleGeometry(PR, 64, 0, Math.PI), K.mat(PAL.lawn, { flatShading: false, roughness: 1 }));
+top.rotation.x = -Math.PI / 2; top.position.y = 0.002;
+const grass = new THREE.InstancedMesh(new THREE.ConeGeometry(0.035, 0.16, 3).translate(0, 0.08, 0), K.mat('#7f9a35'), 900);
+{ const R = K.rng(3), o = new THREE.Object3D(); for (let i = 0; i < 900; i++) { const a = Math.PI * R(), r = Math.sqrt(R()) * PR * 0.98; o.position.set(Math.cos(a) * r, 0, -Math.sin(a) * r); if (Math.hypot(o.position.x, o.position.z) < 0.55) o.position.x += 0.6 * Math.sign(o.position.x || 1); o.rotation.set((R() - 0.5) * 0.5, R() * 6, (R() - 0.5) * 0.5); o.scale.setScalar(0.6 + R()); o.updateMatrix(); grass.setMatrixAt(i, o.matrix); } }
+const bottom = new THREE.Mesh(new THREE.CircleGeometry(PR, 64, 0, Math.PI), K.mat('#2a241c'));
+bottom.rotation.x = Math.PI / 2; bottom.position.y = -PH;
+const feed = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, PR, 20), K.mat('#1b1c18', { flatShading: false, roughness: 0.4 }));
+feed.rotation.z = Math.PI / 2; feed.position.set(-PR / 2 - 0.3, -1.15, 0.05);
+puck.add(side, cut, top, grass, bottom, feed);
+const puckShadow = contactShadow(2.6, 0.8); puckShadow.position.y = -PH - 0.01; puck.add(puckShadow);
+K.shadowy(puck);
+
+// detailed sprinkler
+const spr = new THREE.Group(); act1.add(spr);
+const plastic = K.mat('#1c1b17', { roughness: 0.42, flatShading: false });
+const plastic2 = K.mat('#3a3932', { roughness: 0.38, flatShading: false });
+const greenCap = K.mat(PAL.smaragd, { roughness: 0.45, flatShading: false });
+const metal = new THREE.MeshStandardMaterial({ color: '#d9d3c5', metalness: 0.95, roughness: 0.25 });
+const rubber = K.mat('#2a2925', { roughness: 0.9, flatShading: false });
+
+const body = new THREE.Group();
+const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 1.3, 48), plastic); shell.position.y = -0.65;
+body.add(shell);
+for (let i = 0; i < 5; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.425, 0.02, 8, 48), plastic2); r.rotation.x = Math.PI / 2; r.position.y = -0.18 - i * 0.2; body.add(r); }
+const inlet = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.36, 24), plastic); inlet.rotation.z = Math.PI / 2; inlet.position.set(-0.52, -1.15, 0); body.add(inlet);
+const collar = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.07, 14, 48), rubber); collar.rotation.x = Math.PI / 2;
+const riser = new THREE.Group();
+const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.0, 36), plastic2); tube.position.y = -0.5;
+const head = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.28, 0.24, 40), greenCap); head.position.y = 0.12;
+const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.06, 6), metal); screw.position.y = 0.27;
+const nozzle = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.14), plastic); nozzle.position.set(0, 0.13, -0.3);
+riser.add(tube, head, screw, nozzle);
+class Helix extends THREE.Curve { getPoint(t, v = new THREE.Vector3()) { const a = t * Math.PI * 2 * 9; return v.set(Math.cos(a) * 0.27, t * 0.9, Math.sin(a) * 0.27); } }
+const spring = new THREE.Mesh(new THREE.TubeGeometry(new Helix(), 500, 0.018, 6), metal);
+const filter = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.3, 18, 4, true), new THREE.MeshStandardMaterial({ color: '#d1c193', wireframe: true }));
+const filterCore = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.3, 18), new THREE.MeshStandardMaterial({ color: '#3a3428', transparent: true, opacity: 0.5 }));
+filter.add(filterCore);
+spr.add(body, collar, riser, spring, filter);
+K.shadowy(spr);
+spr.position.z = 0.45;
+
+const sprSpray = K.makeSpray({ count: 1400, color: '#cfe6ff', size: 0.06, speed: 6.2, elev: 0.62, gravity: 7, life: 1.5, arc: [Math.PI - 1.5, Math.PI + 1.5], sweep: 1.1, blending: THREE.AdditiveBlending, opacity: 0.8 });
+act1.add(sprSpray);
+const nozzleWorld = new THREE.Vector3();
+
+function poseSprinkler(pop, ex) {
+  const rY = lerp(-0.22, 0.55, pop);
+  riser.position.y = lerp(rY, 2.75, ex);
+  collar.position.y = lerp(0.02, 0.42, ex);
+  const sprBottom = riser.position.y - 1.0;
+  spring.position.y = lerp(sprBottom, 0.62, ex);
+  spring.scale.y = lerp(Math.max(0.2, -sprBottom / 0.9), 1, ex);
+  filter.position.y = lerp(-1.2, -2.15, ex);
+  riser.rotation.y = ex * 0.6;
+}
+const partAnchors = [
+  () => new THREE.Vector3(0.3, riser.position.y + 0.12, 0),
+  () => new THREE.Vector3(0.2, riser.position.y - 0.55, 0),
+  () => new THREE.Vector3(0.28, spring.position.y + 0.45 * spring.scale.y, 0),
+  () => new THREE.Vector3(0.42, -0.55, 0),
+  () => new THREE.Vector3(0.17, filter.position.y, 0),
+];
+
+/* =========================================================
+   ACT II – nursery turntable, species carousel, hedge
+   ========================================================= */
+const act2 = new THREE.Group(); scene.add(act2); act2.visible = false;
+const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.05, 0.5, 64), K.mat('#1b1a16', { flatShading: false, roughness: 0.55 }));
+pedestal.position.y = -0.25; pedestal.receiveShadow = true;
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.008, 6, 96), new THREE.MeshBasicMaterial({ color: PAL.klas }));
+ring.rotation.x = Math.PI / 2; ring.position.y = 0.001;
+const pedShadow = contactShadow(2.2, 0.9); pedShadow.position.y = -0.5;
+act2.add(pedestal, ring, pedShadow);
+const species = [
+  K.potted(K.makeThuja({ h: 1.75, r: 0.3, seed: 2 }), { r: 0.27, h: 0.38 }),
+  K.potted(K.makeThuja({ h: 1.95, r: 0.45, color: PAL.leafMid, seed: 4 }), { r: 0.3, h: 0.4 }),
+  K.potted(K.makeLaurel({ h: 1.0, w: 1.05, seed: 14 }), { r: 0.32, h: 0.38 }),
+];
+species.forEach((s) => { act2.add(s); s.visible = false; });
+const heights = [['80–180 cm', 2.25], ['40–250 cm', 2.45], ['60–125 cm', 1.55]];
+const hedgeFloor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.45 }));
+hedgeFloor.rotation.x = -Math.PI / 2; hedgeFloor.receiveShadow = true; act2.add(hedgeFloor);
+const hedgeL = K.makeHedge(new THREE.Vector3(-0.1, 0, 0), new THREE.Vector3(-6.4, 0, 0), { spacing: 0.33, h: 1.75, r: 0.29, seed: 31 });
+const hedgeR = K.makeHedge(new THREE.Vector3(0.23, 0, 0), new THREE.Vector3(6.5, 0, 0), { spacing: 0.33, h: 1.75, r: 0.29, seed: 32 });
+act2.add(hedgeL, hedgeR);
+
+/* =========================================================
+   ACT III – floating garden diorama
+   ========================================================= */
+const act3 = new THREE.Group(); scene.add(act3); act3.visible = false;
+const dio = new THREE.Group(); dio.scale.setScalar(0.8); act3.add(dio);
+const TW = 8.6, TD = 6.2, TH = 1.3;
+const sideMat = new THREE.MeshStandardMaterial({ map: strata, roughness: 1 });
+const block = new THREE.Mesh(new THREE.BoxGeometry(TW, TH, TD), [sideMat, sideMat, K.mat(PAL.soil, { roughness: 1 }), K.mat('#221d16'), sideMat, sideMat]);
+block.position.y = -TH / 2; block.receiveShadow = true; block.castShadow = true;
+dio.add(block);
+const dShadow = contactShadow(7, 0.85); dShadow.position.y = -TH - 1.2; dShadow.scale.set(1.2, 0.9, 1); act3.add(dShadow);
+const garden = new THREE.Group(); garden.scale.setScalar(1 / 2.9); dio.add(garden);
+const house = K.makeHouse({ w: 9, d: 5, h: 3.1 }); house.position.set(0, 0, -5.3); garden.add(house);
+const V = (x, z, y = 0.06) => new THREE.Vector3(x, y, z);
+const pipes = [[V(9.6, -2.4), V(9.6, 5.6), V(-8, 5.6), V(-8, 0.8)], [V(9.6, 0.8), V(8, 0.8)]].map((pts) => { const t = K.makePipe(pts, { r: 0.07, color: '#1d1f1a' }); garden.add(t); return t; });
+const lawn = K.makeLawn(24.6, 17.4); lawn.position.y = 0.0; garden.add(lawn);
+const tufts = K.makeTufts(23, 16, 1400); tufts.position.y = 0.06; tufts.visible = false; garden.add(tufts);
+const mounds = [];
+{ const R = K.rng(12); for (let i = 0; i < 8; i++) { const s = 1 + R() * 1.4; const m = new THREE.Mesh(K.jitter(new THREE.SphereGeometry(s, 9, 5, 0, Math.PI * 2, 0, Math.PI / 2), s * 0.25, 90 + i, 0.4), K.mat(PAL.soil, { roughness: 1 })); m.position.set((R() - 0.5) * 18, 0, 1 + (R() - 0.3) * 8); m.userData.s = 0.5; m.castShadow = true; garden.add(m); mounds.push(m); } }
+const spr3 = [[-8, 5.6], [-2.7, 5.6], [2.7, 5.6], [8, 5.6], [-8, 0.8], [8, 0.8]].map(([x, z], i) => {
+  const s = K.makeSprinkler({ scale: 2.6 }); s.position.set(x, 0.05, z); garden.add(s);
+  const c = Math.atan2(-x, 3.2 - z);
+  const sp = K.makeSpray({ count: 420, arc: [c - 1.05, c + 1.05], speed: 5.4, elev: 0.6, gravity: 4.6, size: 0.05, sweep: 0.8 + i * 0.06, blending: THREE.AdditiveBlending, opacity: 0.75 });
+  garden.add(sp);
+  return { s, sp, o: new THREE.Vector3(x, 0.42, z) };
+});
+const hedges3 = [
+  K.makeHedge(V(-12, -8.3, 0), V(-12, 8.4, 0), { seed: 41, spacing: 0.42, h: 1.8, r: 0.32 }),
+  K.makeHedge(V(12, -8.3, 0), V(12, 8.4, 0), { seed: 42, spacing: 0.42, h: 1.8, r: 0.32 }),
+  K.makeHedge(V(-11.6, 8.4, 0), V(-1.8, 8.4, 0), { seed: 43, spacing: 0.42, h: 1.8, r: 0.32 }),
+  K.makeHedge(V(1.8, 8.4, 0), V(11.6, 8.4, 0), { seed: 44, spacing: 0.42, h: 1.8, r: 0.32 }),
+];
+hedges3.forEach((h) => { h.userData.setGrow(0); garden.add(h); });
+const trees3 = [
+  [K.makeTree({ h: 5.4, crown: 1.6, kind: 'birch', seed: 51 }), -7, -1.4, 0], [K.makeTree({ h: 4.4, crown: 1.3, kind: 'globe', seed: 52 }), 6.4, 2.6, 0.15],
+  [K.makeTree({ h: 3.1, crown: 1.1, kind: 'apple', seed: 53 }), -5.6, 4.2, 0.3], [K.makeSpruce({ h: 3.6, r: 1.05, seed: 54 }), 8.8, -4.8, 0.45],
+  [K.makeTree({ h: 4.6, crown: 1.3, kind: 'birch', seed: 55 }), -9.4, -5.8, 0.6], [K.makeLaurel({ h: 1.2, w: 1.0, seed: 56 }), 4, -2.2, 0.75],
+].map(([o, x, z, d]) => { o.position.set(x, 0.05, z); o.visible = false; garden.add(o); return { o, d }; });
+const stones = K.makeStones(new THREE.Vector3(0, 0.06, 8.2), new THREE.Vector3(-1.3, 0.06, 0.5), 7); stones.visible = false; garden.add(stones);
+
+/* ---------- camera ---------- */
+const CAM = [
+  [0.00, [1.2, 2.5, 10]], [0.06, [0, 1.9, 9.6]], [0.12, [-2.2, 1.2, 8.6]], [0.19, [-1.6, 0.8, 8.8]],
+  [0.25, [-3.2, 1.0, 13.8]], [0.30, [2.8, 1.4, 10.5]], [0.37, [3.4, 2.2, 9]], [0.40, [0, 1.6, 9]],
+  [0.44, [0.5, 1.1, 6.6]], [0.62, [0.3, 1.15, 6.4]], [0.67, [3.2, 2.4, 14.5]], [0.74, [2, 9, 24]],
+  [0.80, [15, 11, 17]], [0.92, [-13, 10, 18]], [1.0, [0, 13, 22]],
+];
+const LOOK = [
+  [0.00, [-1.7, -0.6, 0]], [0.06, [0, -0.6, 0]], [0.12, [1.7, -0.5, 0]], [0.19, [1.7, -0.3, 0]],
+  [0.25, [1.5, 0.45, 0]], [0.30, [-1.9, -0.2, 0]], [0.37, [-1.9, 0.2, 0]], [0.40, [0, 0.9, 0]],
+  [0.44, [-1.4, 0.95, 0]], [0.62, [-1.4, 0.95, 0]], [0.67, [0, 0.9, 0]], [0.74, [0, 0, 0]],
+  [0.80, [0, -0.6, 0]], [0.92, [0, -0.6, 0]], [1.0, [0, 2.6, 0]],
+];
+const GLOW = [[0, [38, 52, 46]], [0.36, [38, 52, 46]], [0.42, [44, 50, 26]], [0.7, [44, 50, 26]], [0.76, [56, 42, 26]], [1, [60, 44, 24]]];
+
+/* ---------- overlays ---------- */
+const leaders = document.getElementById('leaders');
+const labels = [...stage.querySelectorAll('.lbl')].map((el) => {
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('r', 3.5);
+  leaders.append(line, dot);
+  return { el, line, dot, i: +el.dataset.part, a: +el.dataset.a, b: +el.dataset.b };
+});
+const ruler = document.getElementById('ruler'), rulerTxt = document.getElementById('rulerTxt');
+const steps = [...document.querySelectorAll('#steps li')];
+const actsNav = [...document.querySelectorAll('#actsNav span')];
+const tc = document.getElementById('tc');
+const veilC = document.getElementById('veilC');
+const vis = (p, a, b, f = 0.02) => Math.min(range(p, a, a + f), 1 - range(p, b - f, b));
+const wv = new THREE.Vector3();
+
+let pS = 0, last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  scroll.raf(now);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  pS = K.damp(pS, scroll.progress(film), 7, dt);
+  const p = pS, t = now / 1000;
+
+  const c = [...kf(p, CAM)], l = [...kf(p, LOOK)];
+  if (camera.aspect < 1) { l[0] *= 0.12; l[1] -= 0.7; for (let i = 0; i < 3; i++) c[i] = l[i] + (c[i] - l[i]) * 1.6; }
+  camera.position.set(c[0] + Math.sin(t * 0.4) * 0.05, c[1] + Math.sin(t * 0.55) * 0.04, c[2]);
+  camera.lookAt(l[0], l[1], l[2]);
+  const g = kf(p, GLOW); stage.style.setProperty('--glow', `rgb(${g[0] | 0},${g[1] | 0},${g[2] | 0})`);
+
+  /* ACT I */
+  const a1 = p < 0.4;
+  act1.visible = a1;
+  if (a1) {
+    const pop = Math.max(range(p, 0.13, 0.17), range(p, 0.28, 0.3));
+    const ex = ease.inOut(range(p, 0.19, 0.235)) * (1 - ease.inOut(range(p, 0.265, 0.295)));
+    poseSprinkler(pop * (1 - ex * 0) , ex);
+    const drop = ease.inOut(range(p, 0.18, 0.22)) * (1 - ease.inOut(range(p, 0.265, 0.3)));
+    puck.position.y = -drop * 7;
+    const out = ease.inOut(range(p, 0.355, 0.4));
+    act1.position.y = -out * 6;
+    act1.rotation.y = Math.sin(t * 0.25) * 0.18 + kf(p, [[0, -0.35], [0.12, 0.25], [0.3, -0.2], [0.4, 0.3]]);
+    key.target.position.set(0, -0.5, 0);
+    nozzle.getWorldPosition(nozzleWorld); act1.worldToLocal(nozzleWorld);
+    sprSpray.userData.update(dt, range(p, 0.295, 0.31) * (1 - range(p, 0.35, 0.37)), nozzleWorld);
+  }
+
+  /* exploded-view labels */
+  const W = stage.clientWidth;
+  for (const L of labels) {
+    const o = vis(p, L.a, L.b);
+    if (!a1 || o <= 0.001) { L.el.style.opacity = 0; L.line.style.opacity = 0; L.dot.style.opacity = 0; continue; }
+    wv.copy(partAnchors[L.i]()); spr.localToWorld(wv);
+    const s = K.toScreen(wv, camera, stage);
+    const lx = Math.min(W - 270, s.x + 150 + L.i * 6), ly = s.y - 18;
+    L.el.style.opacity = o; L.el.style.transform = `translate(${lx + (1 - o) * 30}px, ${ly}px)`;
+    L.line.setAttribute('x1', s.x); L.line.setAttribute('y1', s.y); L.line.setAttribute('x2', lx - 10); L.line.setAttribute('y2', s.y);
+    L.line.style.opacity = o; L.dot.setAttribute('cx', s.x); L.dot.setAttribute('cy', s.y); L.dot.style.opacity = o;
+  }
+
+  /* ACT II */
+  const a2 = p > 0.36 && p < 0.78;
+  act2.visible = a2;
+  let rulerOn = 0;
+  if (a2) {
+    const rise = ease.out(range(p, 0.37, 0.43)), sink = ease.inOut(range(p, 0.71, 0.77));
+    act2.position.y = -(1 - rise) * 4 - sink * 6;
+    const spans = [[0.43, 0.5], [0.5, 0.565], [0.565, 0.645]];
+    species.forEach((s, i) => {
+      const [a, b] = spans[i];
+      const kin = i === 0 ? 1 : ease.out(range(p, a - 0.012, a + 0.02));
+      const kout = 1 - ease.inOut(range(p, b - 0.015, b + 0.01));
+      const k = Math.min(kin, kout);
+      s.visible = k > 0.001 && p > 0.36;
+      s.scale.setScalar(Math.max(0.0001, i === 0 ? Math.min(1, kout) : k));
+      s.rotation.y = t * 0.3 + (1 - k) * 3 + p * 8;
+      if (k > 0.5 && p > 0.43) { rulerOn = vis(p, a, b, 0.015); ruler.dataset.i = i; }
+    });
+    pedestal.rotation.y = t * 0.3 + p * 8;
+    const grow = range(p, 0.645, 0.7);
+    hedgeL.userData.setGrow(grow); hedgeR.userData.setGrow(grow);
+    pedestal.scale.setScalar(Math.max(0.001, 1 - ease.inOut(range(p, 0.635, 0.655))));
+    ring.scale.copy(pedestal.scale); pedShadow.visible = pedestal.scale.x > 0.01;
+    hedgeFloor.visible = grow > 0;
+    key.target.position.set(0, 0.8, 0);
+  }
+  if (rulerOn > 0.001) {
+    const i = +ruler.dataset.i, sp = species[i];
+    const top = K.toScreen(wv.set(0.6, heights[i][1], 0).applyMatrix4(act2.matrixWorld), camera, stage);
+    const bot = K.toScreen(wv.set(0.6, 0.38, 0).applyMatrix4(act2.matrixWorld), camera, stage);
+    ruler.style.transform = `translate(${top.x}px, ${top.y}px)`; ruler.style.height = Math.max(0, bot.y - top.y) + 'px';
+    rulerTxt.textContent = heights[i][0];
+  }
+  ruler.style.opacity = rulerOn;
+
+  /* ACT III */
+  const a3 = p > 0.7;
+  act3.visible = a3;
+  if (a3) {
+    const rise = ease.out(range(p, 0.72, 0.79));
+    act3.position.y = -(1 - rise) * 8 + Math.sin(t * 0.8) * 0.06;
+    dio.rotation.y = -0.6 + p * 4.2 + (p > 0.93 ? (t * 0.05) % 6.28 : 0);
+    mounds.forEach((m, i) => { m.scale.y = Math.max(0.001, m.userData.s * (1 - clamp(range(p, 0.785, 0.81) * 1.5 - i * 0.05))); m.visible = m.scale.y > 0.01; });
+    pipes.forEach((pp, i) => pp.userData.setDraw(range(p, 0.8 + i * 0.01, 0.825)));
+    const roll = range(p, 0.825, 0.85); lawn.userData.setRoll(ease.inOut(roll)); tufts.visible = roll > 0.98; stones.visible = roll > 0.98;
+    const pop = range(p, 0.84, 0.85), rate = range(p, 0.845, 0.855);
+    for (const s of spr3) { s.s.userData.setPop(pop); s.sp.userData.update(dt, rate, s.o); }
+    hedges3.forEach((h, i) => h.userData.setGrow(range(p, 0.85 + i * 0.006, 0.88 + i * 0.006)));
+    trees3.forEach(({ o, d }) => { const k = range(p, 0.87 + d * 0.03, 0.89 + d * 0.03); o.visible = k > 0; o.scale.setScalar(Math.max(0.0001, ease.outBack(k))); });
+    key.target.position.set(0, 0, 0);
+  }
+  steps.forEach((li) => li.classList.toggle('on', p >= +li.dataset.at));
+
+  caps(p);
+  veilC.style.opacity = vis(p, 0.925, 9, 0.03);
+  const act = p < 0.38 ? 0 : p < 0.72 ? 1 : 2;
+  actsNav.forEach((s, i) => s.classList.toggle('on', i === act));
+  const secs = p * 168; tc.textContent = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(Math.floor(secs % 60)).padStart(2, '0')}`;
+
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+setTimeout(() => document.body.classList.add('ready'), 150);
+</script>
+</body>
+</html>

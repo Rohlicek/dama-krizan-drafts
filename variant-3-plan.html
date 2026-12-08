@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAMA Križan – Variant 3 · Plán</title>
+<meta name="claude:search" content="A blueprint-style scroll-driven 3D landing page for a garden company. A paper site plan dolly-zooms into perspective and builds layer by layer: terrain, irrigation zones with flowing water, planting with price tags, then full colour. Followed by services, a hedge calculator, catalog, FAQ and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  :root { --water: #2f6f9f; }
+  #film { height: 1150vh; }
+  .stage { background: var(--vapenec); }
+  .stage::after { content: ""; position: absolute; inset: 14px; border: 1.5px solid var(--cernozem); pointer-events: none; opacity: var(--frame, 1); }
+  .site-head { padding-top: 26px; }
+
+  .c-left { left: calc(var(--pad) + 8px); top: 50%; translate: 0 -50%; max-width: 31rem; }
+  .c-left h1 { font-size: clamp(50px, 6.4vw, 104px); margin: 16px 0 20px; }
+  .c-left h2 { font-size: clamp(38px, 4.4vw, 70px); margin: 14px 0 18px; }
+  .c-left .acts { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .layer-no { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: inline-flex; gap: 10px; align-items: center; padding: 6px 10px; border: 1.5px solid currentColor; border-radius: 6px; }
+  .layer-no.water { color: var(--water); }
+  .layer-no.plant { color: var(--smaragd); }
+  .layer-no.stake { color: var(--vytyc); }
+  .c-final { left: 50%; top: 50%; translate: -50% -50%; text-align: center; width: min(92vw, 60rem); }
+  .c-final h2 { font-size: clamp(48px, 7.4vw, 120px); margin: 14px 0 18px; }
+  .c-final .lead { margin: 0 auto; }
+  .c-final .acts { display: flex; gap: 10px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+  .veil { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+  .veil.l { background: linear-gradient(90deg, rgba(239,230,211,.95) 0%, rgba(239,230,211,.75) 32%, rgba(239,230,211,0) 55%); }
+  .veil.c { background: radial-gradient(ellipse 60% 55% at 50% 52%, rgba(239,230,211,.92), rgba(239,230,211,0) 75%); }
+
+  /* plan annotations */
+  svg.anno { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  svg.anno line { stroke: var(--cernozem); stroke-width: 1; }
+  .dim { position: absolute; top: 0; left: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; background: var(--vapenec); padding: 2px 6px; translate: -50% -50%; pointer-events: none; opacity: 0; white-space: nowrap; }
+  .ttag { position: absolute; top: 0; left: 0; width: 190px; translate: -50% -100%; pointer-events: none; opacity: 0; }
+  .ttag .tag-card { width: 190px; padding: 12px 13px 11px; border-radius: 11px; }
+  .ttag .tag-card .nm { font-size: 15.5px; margin-top: 12px; }
+  .ttag .tag-card .pr { font-size: 20px; }
+  .ttag .tag-card::before { top: 7px; width: 9px; height: 9px; margin-left: -4.5px; }
+
+  /* legend + title block */
+  .legend { position: absolute; right: calc(var(--pad) + 8px); top: 112px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; display: grid; gap: 10px; }
+  .legend div { display: flex; align-items: center; gap: 10px; opacity: .35; transition: opacity .5s; }
+  .legend div.on { opacity: 1; }
+  .legend i { width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 3px; display: grid; place-items: center; font-style: normal; font-size: 9px; }
+  .legend div.done i::after { content: "✓"; }
+  .legend .l1 { color: var(--cernozem); } .legend .l2 { color: var(--water); } .legend .l3 { color: var(--smaragd); } .legend .l4 { color: var(--vytyc); }
+  .stamp { position: absolute; right: 28px; bottom: 28px; display: grid; grid-template-columns: auto auto; border: 1.5px solid var(--cernozem); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; background: var(--vapenec); }
+  .stamp > div { padding: 6px 10px; border-right: 1px solid var(--cernozem); border-bottom: 1px solid var(--cernozem); }
+  .stamp > div:nth-child(2n) { border-right: 0; }
+  .stamp > div:nth-last-child(-n+2) { border-bottom: 0; }
+  .stamp small { display: block; color: var(--muted); font-size: 9px; }
+  .stamp .big { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: -.01em; text-transform: none; }
+  .zone { position: absolute; top: 0; left: 0; translate: -50% -50%; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--water); background: var(--vapenec); border: 1.5px solid var(--water); border-radius: 999px; padding: 4px 10px; white-space: nowrap; pointer-events: none; opacity: 0; }
+  .zone.z2 { border-style: dashed; }
+  .zone.z3 { color: #5a4a35; border-color: #5a4a35; }
+  .dim.plant { color: var(--smaragd); border: 1px solid var(--smaragd); border-radius: 4px; }
+  .north { position: absolute; left: 30px; bottom: 30px; width: 46px; text-align: center; font-family: var(--font-mono); font-size: 11px; }
+  .bp-loader { position: fixed; inset: 0; z-index: 90; background: var(--vapenec); display: grid; place-items: center; align-content: center; gap: 18px; transition: opacity .9s, visibility .9s; }
+  .bp-loader.done { opacity: 0; visibility: hidden; }
+  .bp-loader svg { width: 220px; fill: none; stroke: var(--cernozem); stroke-width: 1.5; }
+  .bp-loader svg .st { stroke: var(--vytyc); stroke-dasharray: 6 4; }
+  .bp-loader svg [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bpdraw 1.4s cubic-bezier(.6,0,.2,1) forwards; }
+  .bp-loader svg [pathLength]:nth-child(2) { animation-delay: .25s; } .bp-loader svg [pathLength]:nth-child(3) { animation-delay: .45s; } .bp-loader svg [pathLength]:nth-child(4) { animation-delay: .6s; } .bp-loader svg [pathLength]:nth-child(5) { animation-delay: .75s; }
+  @keyframes bpdraw { to { stroke-dashoffset: 0; } }
+  .bp-loader .mono { color: var(--muted); text-align: center; }
+  .north svg { width: 46px; height: 46px; display: block; }
+
+  @media (max-width: 760px) {
+    .c-left { left: var(--pad); right: var(--pad); top: auto; bottom: 16vh; translate: none; }
+    .legend, .ttag, .stamp { display: none; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="assets/kit.js"></script>
+</head>
+<body class="theme-plan">
+<div class="bp-loader" id="loader">
+  <svg viewBox="0 0 220 150"><rect class="st" x="6" y="6" width="208" height="138"/><path pathLength="1" d="M70 14 H150 V56 H70 Z"/><circle pathLength="1" cx="45" cy="72" r="18"/><circle pathLength="1" cx="180" cy="104" r="14"/><path pathLength="1" d="M14 132 q7 -9 14 0 q7 -9 14 0 q7 -9 14 0 q7 -9 14 0 q7 -9 14 0 q7 -9 14 0 q7 -9 14 0 q7 -9 14 0"/></svg>
+  <span class="mono">Kreslíme plán…</span>
+</div>
+<header class="site-head">
+  <a class="logo" href="index.html" aria-label="DAMA Križan – domov">
+    <svg viewBox="-10 -30 420 190" role="img" aria-hidden="true"><g fill="currentColor"><path fill-rule="evenodd" d="M0 0H40C73 0 94 20 94 50S73 100 40 100H0ZM16 16H40C62 16 77 30 77 50S62 84 40 84H16Z"/><path transform="translate(106)" d="M0 100 37 0H55L92 100H74L46 22 18 100Z"/><path transform="translate(210)" d="M0 100V0H18L51 57 84 0H102V100H85V33L57 82H45L17 33V100Z"/><path transform="translate(324)" d="M0 100 37 0H55L92 100H74L46 22 18 100Z"/></g><g transform="translate(0 132)" fill="none" stroke="currentColor" stroke-width="5.5"><path d="M2.75 0V34M2.75 21 24 0M9.5 14.5 25 34"/><path transform="translate(80)" d="M2.75 34V2.75H15a8.6 8.6 0 0 1 0 17.2H2.75M13 19.95 24 34"/><path transform="translate(158)" d="M2.75 0V34"/><g transform="translate(212)"><path d="M0 2.75H21L0 31.25H21"/><path d="M4.5-12.5 10.5-5.5 16.5-12.5"/></g><path transform="translate(290)" d="M0 34 11.5 0 23 34"/><path transform="translate(369)" d="M2.75 34V2.75L21.25 31.25V0"/></g></svg>
+    <span class="tag">Škôlka · závlahy · realizácie</span>
+  </a>
+  <div class="head-actions">
+    <a class="btn sm" href="#kontakt">Cenová ponuka</a>
+    <a class="btn sm solid" href="tel:+421905394699"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0905 394 699</a>
+  </div>
+</header>
+
+<section class="film" id="film">
+  <div class="stage" id="stage">
+    <canvas></canvas>
+    <div class="veil l" id="veilL"></div><div class="veil c" id="veilC"></div>
+    <svg class="anno" id="anno"></svg>
+    <div class="dim" id="dimW">24,00 m</div>
+    <div class="dim" id="dimD">16,00 m</div>
+
+    <div class="cap c-left" data-in="-1" data-out="0.1">
+      <div class="eyebrow">Obr. 1 <i>—</i> Situácia záhrady <i>—</i> Ukážka</div>
+      <h1 class="display" data-split>Najprv plán.<br>Potom <em>záhrada.</em></h1>
+      <p class="lead">Závlahy, dreviny z vlastnej škôlky a realizácie záhrad v Kráľovej pri Senci a okolí. Všetko nakreslíme vopred – aj cenu.</p>
+      <div class="acts"><a class="btn solid" href="tel:+421905394699">Zavolať 0905 394 699</a><a class="btn" href="#kontakt">Cenová ponuka</a></div>
+    </div>
+    <div class="cap c-left" data-in="0.12" data-out="0.29">
+      <span class="layer-no">Vrstva 01 · Terén a stavba</span>
+      <h2 class="display" data-split>Vytýčime, vyrovnáme, <em>pripravíme.</em></h2>
+      <p class="lead">Zameriame pozemok, vyrovnáme terén a pripravíme pôdu. Rovnanie terénu, výkop rýh aj príprava pred výsadbou – účtujeme za hodinu, s DPH.</p>
+    </div>
+    <div class="cap c-left" data-in="0.31" data-out="0.51">
+      <span class="layer-no water">Vrstva 02 · Závlaha</span>
+      <h2 class="display" data-split>Každý meter trávnika <em style="color:var(--water)">pokrytý.</em></h2>
+      <p class="lead">Rozmiestnenie postrekovačov navrhneme tak, aby sa ich dostreky prekrývali a nezostali suché miesta. K živým plotom kvapková závlaha.</p>
+      <div class="chips"><span class="chip">Výsuvné postrekovače</span><span class="chip">Kvapková závlaha</span><span class="chip">Zóny</span></div>
+    </div>
+    <div class="cap c-left" data-in="0.53" data-out="0.73">
+      <span class="layer-no plant">Vrstva 03 · Výsadba</span>
+      <h2 class="display" data-split>Stromy z našej <em>škôlky.</em></h2>
+      <p class="lead">Každá drevina v pláne má cenu na visačke. Vyberiete si v Kráľovej pri Senci, my dovezieme, vysadíme a zalejeme.</p>
+    </div>
+    <div class="cap c-left" data-in="0.755" data-out="0.89">
+      <span class="layer-no stake">Vrstva 04 · Realizácia</span>
+      <h2 class="display" data-split>Z výkresu <em>do reality.</em></h2>
+      <p class="lead">Celá záhrada od jedného dodávateľa: terén, závlaha, trávnik, živé ploty aj stromy. Cenu za zákazku povieme vopred.</p>
+    </div>
+    <div class="cap c-final" data-in="0.905" data-out="9">
+      <div class="eyebrow" style="justify-content:center">Kráľová pri Senci · Senec · Bernolákovo · Bratislava</div>
+      <h2 class="display" data-split>Nakreslíme <em>aj tú vašu.</em></h2>
+      <p class="lead">Zavolajte, prídeme na obhliadku a cenu potvrdíme vopred.</p>
+      <div class="acts"><a class="btn solid" href="tel:+421905394699">Zavolať 0905 394 699</a><a class="btn" href="#sluzby">Pozrieť služby</a></div>
+    </div>
+
+    <div id="tags"></div>
+
+    <div class="legend" id="legend">
+      <div class="l1"><i></i>01 Terén a stavba</div>
+      <div class="l2"><i></i>02 Závlaha</div>
+      <div class="l3"><i></i>03 Výsadba</div>
+      <div class="l4"><i></i>04 Realizácia</div>
+    </div>
+    <div class="north"><svg viewBox="0 0 46 46" id="northSvg"><circle cx="23" cy="23" r="21" fill="none" stroke="#22201a" stroke-width="1.2"/><path d="M23 6 29 30 23 25 17 30Z" fill="#22201a"/></svg>S</div>
+    <div class="stamp">
+      <div><small>Projekt</small><span class="big">Záhrada RD · ukážka</span></div><div><small>Výkres</small><span id="sheet">01 / 04</span></div>
+      <div><small>Zhotoviteľ</small>DAMA Križan</div><div><small>Mierka</small><span id="scale">1 : 200</span></div>
+    </div>
+  </div>
+</section>
+
+<main data-content></main>
+<a class="draft-note" href="index.html">Návrh · Variant 3 / 3 – Plán</a>
+
+<script src="assets/content.js"></script>
+<script type="module">
+import * as THREE from 'three';
+const K = window.KrizanKit(THREE);
+const { PAL, kf, range, clamp, lerp, ease } = K;
+
+const film = document.getElementById('film');
+const stage = document.getElementById('stage');
+const canvas = stage.querySelector('canvas');
+const scroll = K.scroller();
+const caps = K.captions(stage);
+K.revealOnEnter();
+
+const PAPER = '#f4eddf', INK = PAL.cernozem, WATER = '#2f6f9f', STAKE = '#d9893a';
+const renderer = K.makeRenderer(canvas, { alpha: true, exposure: 1.0 });
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(6, 1, 1, 900);
+K.fit(renderer, camera, stage);
+const { hemi, sun } = K.sunLight(scene, { pos: [-10, 22, 12], size: 22, intensity: 1.2, hemi: 2.2, sky: '#ffffff', groundC: '#d8cfbd' });
+sun.target.position.set(0, 0, 0);
+
+/* ---------- ground + drafting grid ---------- */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), K.mat(PAL.ground, { flatShading: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.userData.noInk = true;
+scene.add(ground);
+const grid = new THREE.GridHelper(80, 80, INK, INK);
+grid.material.transparent = true; grid.material.opacity = 0.09; grid.position.y = 0.005;
+scene.add(grid);
+
+/* ---------- the garden ---------- */
+const plot = new THREE.Group(); scene.add(plot);
+const R = K.rng(21);
+const soil = new THREE.Mesh(new THREE.BoxGeometry(24, 0.04, 16), K.mat(PAL.soil, { roughness: 1 })); soil.receiveShadow = true; plot.add(soil);
+const house = K.makeHouse({ w: 9, d: 5, h: 3.1 }); house.position.set(0, 0, -5.3); plot.add(house);
+const mounds = [];
+for (let i = 0; i < 7; i++) { const s = 0.9 + R() * 1.3; const m = new THREE.Mesh(K.jitter(new THREE.SphereGeometry(s, 9, 5, 0, Math.PI * 2, 0, Math.PI / 2), s * 0.25, 80 + i, 0.4), K.mat(PAL.soil, { roughness: 1 })); m.position.set((R() - 0.5) * 18, 0, 1.5 + (R() - 0.4) * 8); m.userData.s = 0.5; m.scale.y = 0.5; plot.add(m); mounds.push(m); }
+const fences = [[-12, -8, 12, -8], [-12, -8, -12, 8], [12, -8, 12, 8], [-12, 8, -1.4, 8], [1.4, 8, 12, 8]].map(([a, b, c, d]) => { const f = K.makeFence(new THREE.Vector3(a, 0, b), new THREE.Vector3(c, 0, d)); plot.add(f); return f; });
+const V = (x, z, y = 0.06) => new THREE.Vector3(x, y, z);
+const pipeMat = new THREE.MeshStandardMaterial({ color: WATER, roughness: 0.5 });
+const pipePts = [[V(9.6, -2.4), V(9.6, 5.6), V(-8, 5.6), V(-8, 0.8)], [V(9.6, 0.8), V(8, 0.8)]];
+const dripPts = [[V(-11, -7.2, .08), V(-11, 7.1, .08), V(-1.9, 7.1, .08)], [V(11, -7.2, .08), V(11, 7.1, .08), V(1.9, 7.1, .08)]];
+const pipes = pipePts.map((pts) => { const t = K.makePipe(pts, { r: 0.07, material: pipeMat }); t.userData.noInk = true; plot.add(t); return t; });
+const drip = dripPts.map((pts) => { const d = K.makePipe(pts, { r: 0.04, material: pipeMat }); d.userData.noInk = true; plot.add(d); return d; });
+const valve = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.14, 0.36), K.mat(PAL.smaragd)); valve.position.set(9.6, 0.07, -2.4); plot.add(valve);
+const lawn = K.makeLawn(23.2, 15.2); lawn.position.y = 0.01; plot.add(lawn);
+const tufts = K.makeTufts(22, 14, 1600); tufts.position.y = 0.06; tufts.visible = false; plot.add(tufts);
+const stones = K.makeStones(new THREE.Vector3(0, 0.06, 7.4), new THREE.Vector3(-1.2, 0.06, 0.4), 7); stones.visible = false; plot.add(stones);
+
+const spots = [[-8, 5.6], [-2.7, 5.6], [2.7, 5.6], [8, 5.6], [-8, 0.8], [8, 0.8]];
+const sprinklers = spots.map(([x, z], i) => {
+  const s = K.makeSprinkler({ scale: 1.6 }); s.position.set(x, 0.06, z); plot.add(s);
+  const c = Math.atan2(-x, 3.2 - z);
+  const sp = K.makeSpray({ count: 480, color: WATER, arc: [c - 1.05, c + 1.05], speed: 5.2, elev: 0.55, gravity: 4.6, size: 0.07, sweep: 0.8 + i * 0.07, opacity: 0.85 });
+  scene.add(sp);
+  return { s, sp, o: new THREE.Vector3(x, 0.3, z), c };
+});
+
+const hedges = [
+  K.makeHedge(V(-11.4, -7.4, 0), V(-11.4, 7.5, 0), { seed: 1 }), K.makeHedge(V(11.4, -7.4, 0), V(11.4, 7.5, 0), { seed: 2 }),
+  K.makeHedge(V(-11.1, 7.5, 0), V(-1.7, 7.5, 0), { seed: 3 }), K.makeHedge(V(1.7, 7.5, 0), V(11.1, 7.5, 0), { seed: 4 }),
+];
+hedges.forEach((h) => { h.userData.setGrow(0); plot.add(h); });
+const trees = [
+  { o: K.makeTree({ h: 5.2, crown: 1.5, kind: 'birch', seed: 21 }), x: -7.2, z: -1.6, cr: 1.8, d: 0, tag: ['Betula utilis', "'Doorenbos'", 'Breza himalájska', '250–500 cm', '221,40 €'] },
+  { o: K.makeTree({ h: 4.2, crown: 1.2, kind: 'globe', seed: 22 }), x: 6.4, z: 2.6, cr: 1.3, d: 0.15, tag: ['Acer platanoides', "'Globosum'", 'Javor mliečny', '240–380 cm', '160,00 €'] },
+  { o: K.makeTree({ h: 3.0, crown: 1.05, kind: 'apple', seed: 23 }), x: -5.8, z: 4.2, cr: 1.4, d: 0.3, tag: ['Malus domestica', "'Topaz'", 'Jabloň', '60–140 cm', '13,90 €'] },
+  { o: K.makeSpruce({ h: 3.4, r: 1.0, seed: 24 }), x: 8.6, z: -4.6, cr: 1.05, d: 0.45, tag: ['Picea pungens', "'Glauca'", 'Smrek pichľavý', '80–180 cm', '24,00 €'] },
+  { o: K.makeTree({ h: 4.4, crown: 1.3, kind: 'birch', seed: 25 }), x: -9.2, z: -5.6, cr: 1.5, d: 0.6 },
+  { o: K.makeLaurel({ h: 1.2, w: 1.0, seed: 26 }), x: 3.8, z: -2.2, cr: 0.6, d: 0.7 },
+  { o: K.makeLaurel({ h: 1.1, w: 0.9, seed: 27 }), x: 5.3, z: -2.1, cr: 0.55, d: 0.75 },
+];
+trees.forEach((t) => { t.o.position.set(t.x, 0.06, t.z); t.o.visible = false; plot.add(t.o); });
+
+/* ink outlines over everything */
+const inkMat = K.inkify(plot, { color: INK, threshold: 40 });
+for (const m of [pipeMat]) m.userData.keep = true;
+
+/* water pulses travelling through the pipes (added after inkify: no outlines) */
+const flowMat = new THREE.MeshBasicMaterial({ color: '#86c3ea', transparent: true });
+const flowGeo = new THREE.SphereGeometry(0.115, 8, 6);
+const flows = [...pipePts.map((pts, i) => ({ pts, i, drip: false })), ...dripPts.map((pts, i) => ({ pts, i, drip: true }))].map(({ pts, i, drip: isDrip }) => {
+  const path = new THREE.CurvePath();
+  for (let k = 0; k < pts.length - 1; k++) path.add(new THREE.LineCurve3(pts[k], pts[k + 1]));
+  const len = path.getLength(), n = Math.max(3, Math.round(len / (isDrip ? 1.3 : 0.85)));
+  const m = new THREE.InstancedMesh(flowGeo, flowMat, n);
+  m.frustumCulled = false; m.scale.setScalar(isDrip ? 0.6 : 1);
+  plot.add(m);
+  return { path, len, n, m, i, isDrip };
+});
+const dummy = new THREE.Object3D(), fp = new THREE.Vector3();
+
+/* ---------- plan graphics (lines on the ground) ---------- */
+function polyline(pts, mat, closed = false) {
+  const g = new THREE.BufferGeometry().setFromPoints(closed ? [...pts, pts[0]] : pts);
+  const l = new THREE.Line(g, mat); l.computeLineDistances(); l.position.y = 0.03; return l;
+}
+const stakeMat = new THREE.LineDashedMaterial({ color: STAKE, dashSize: 0.55, gapSize: 0.3, transparent: true });
+const boundary = polyline([V(-12.6, -8.6, 0), V(12.6, -8.6, 0), V(12.6, 8.6, 0), V(-12.6, 8.6, 0)], stakeMat, true);
+scene.add(boundary);
+const stakes = [[-12.6, -8.6], [12.6, -8.6], [12.6, 8.6], [-12.6, 8.6]].map(([x, z]) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.9, 6), new THREE.MeshBasicMaterial({ color: STAKE })); s.position.set(x, 0.45, z); scene.add(s); return s; });
+const dimMat = new THREE.LineBasicMaterial({ color: INK, transparent: true });
+const dims = new THREE.Group(); scene.add(dims);
+const dimLine = (a, b, tick) => { dims.add(polyline([a, b], dimMat)); for (const p of [a, b]) dims.add(polyline([p.clone().add(tick), p.clone().sub(tick)], dimMat)); };
+dimLine(V(-12, -10.2, 0), V(12, -10.2, 0), new THREE.Vector3(0.25, 0, 0.25));
+dimLine(V(-14.2, -8, 0), V(-14.2, 8, 0), new THREE.Vector3(0.25, 0, 0.25));
+const waterLine = new THREE.LineDashedMaterial({ color: WATER, dashSize: 0.35, gapSize: 0.22, transparent: true });
+const waterLine2 = new THREE.LineDashedMaterial({ color: '#5b9cc4', dashSize: 0.14, gapSize: 0.16, transparent: true });
+const circles = sprinklers.map(({ o }, i) => {
+  const pts = []; for (let k = 0; k < 72; k++) { const a = (k / 72) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * 5, 0, Math.sin(a) * 5)); }
+  const l = polyline(pts, i < 4 ? waterLine : waterLine2, true); l.position.set(o.x, 0.04, o.z); scene.add(l); return l;
+});
+const plantMat = new THREE.LineBasicMaterial({ color: PAL.smaragd, transparent: true });
+const hedgeDim = new THREE.Group(); scene.add(hedgeDim);
+hedgeDim.add(polyline([V(-11.1, 9.5, 0), V(-1.7, 9.5, 0)], plantMat), polyline([V(-11.1, 9.2, 0), V(-11.1, 9.8, 0)], plantMat), polyline([V(-1.7, 9.2, 0), V(-1.7, 9.8, 0)], plantMat));
+const symbols = trees.map((t) => {
+  const g = new THREE.Group(); const pts = [];
+  for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2; const w = 1 + Math.sin(a * 7) * 0.06; pts.push(new THREE.Vector3(Math.cos(a) * t.cr * w, 0, Math.sin(a) * t.cr * w)); }
+  g.add(polyline(pts, plantMat, true), polyline([V(-t.cr * 0.5, 0, 0), V(t.cr * 0.5, 0, 0)], plantMat), polyline([V(0, -t.cr * 0.5, 0), V(0, t.cr * 0.5, 0)], plantMat));
+  g.position.set(t.x, 0.04, t.z); scene.add(g); return g;
+});
+const hedgeSym = [[-11.4, -7.4, -11.4, 7.5], [11.4, -7.4, 11.4, 7.5], [-11.1, 7.5, -1.7, 7.5], [1.7, 7.5, 11.1, 7.5]].map(([a, b, c, d]) => {
+  const g = new THREE.Group(); const n = Math.round(Math.hypot(c - a, d - b) / 0.68);
+  for (let i = 0; i <= n; i++) { const x = lerp(a, c, i / n), z = lerp(b, d, i / n); const pts = []; for (let k = 0; k < 16; k++) { const an = (k / 16) * Math.PI * 2; pts.push(new THREE.Vector3(x + Math.cos(an) * 0.32, 0, z + Math.sin(an) * 0.32)); } g.add(polyline(pts, plantMat, true)); }
+  scene.add(g); return g;
+});
+
+/* ---------- HTML tags anchored to trees ---------- */
+const tagsEl = document.getElementById('tags');
+const anno = document.getElementById('anno');
+const tagged = trees.filter((t) => t.tag).map((t, i) => {
+  const el = document.createElement('div'); el.className = 'ttag';
+  el.innerHTML = `<div class="tag-card"><div class="nm">${t.tag[0]} <b>${t.tag[1]}</b></div><div class="sk">${t.tag[2]}</div><div class="meta">${t.tag[3]}</div><div class="pr">od ${t.tag[4]}<small>ZA KS S DPH</small></div></div>`;
+  tagsEl.appendChild(el);
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); anno.appendChild(line);
+  return { t, el, line, h: 3.2 + i * 0.4, i };
+});
+const dimW = document.getElementById('dimW'), dimD = document.getElementById('dimD');
+const notes = [
+  { txt: 'Zóna 1 · trávnik', at: [0, 0, 5.6], a: 0.44, b: 0.52, cls: 'zone' },
+  { txt: 'Zóna 2 · boky', at: [-8, 0, 0.8], a: 0.455, b: 0.52, cls: 'zone z2' },
+  { txt: 'Zóna 3 · kvapková', at: [-11, 0, -3], a: 0.47, b: 0.52, cls: 'zone z3' },
+  { txt: '9,40 m × 3 ks/bm = 28 ks', at: [-6.4, 0, 9.5], a: 0.63, b: 0.745, cls: 'dim plant' },
+].map((n) => { const el = document.createElement('div'); el.className = n.cls; el.textContent = n.txt; stage.appendChild(el); return { ...n, el, v: new THREE.Vector3(...n.at) }; });
+
+/* ---------- camera rig: dolly-zoom from plan to perspective ---------- */
+const TARGET = [[0, [-6, 0, -0.6]], [0.09, [-6, 0, -0.6]], [0.24, [-4.5, 0, 0]], [0.4, [-3.5, 0, 1.5]], [0.52, [-4, 0.5, 0]], [0.62, [-4.5, 2.6, 0]], [0.72, [-4.5, 2.6, 0]], [0.84, [-2, 1.2, 1]], [0.9, [0, 1, 0]], [1, [0, 0, -1]]];
+const FOV = [[0, 5], [0.09, 5], [0.24, 32], [0.4, 40], [0.72, 38], [0.84, 48], [0.9, 40], [1, 34]];
+const POLAR = [[0, 0.0005], [0.09, 0.0005], [0.24, 0.92], [0.4, 1.12], [0.52, 0.98], [0.72, 1.0], [0.84, 1.36], [0.9, 1.1], [1, 0.78]];
+const AZ = [[0, 0], [0.09, 0], [0.24, 0.55], [0.4, 0.95], [0.52, 0.15], [0.72, -0.55], [0.84, -0.25], [1, 0.35]];
+const SIZE = [[0, 12.5], [0.09, 12.5], [0.24, 12.5], [0.4, 9.5], [0.52, 11], [0.62, 12.5], [0.72, 12.5], [0.84, 6.2], [0.9, 9], [1, 14]];
+const up0 = new THREE.Vector3(0, 0, -1), up1 = new THREE.Vector3(0, 1, 0);
+
+const legend = [...document.querySelectorAll('#legend div')];
+const veilL = document.getElementById('veilL'), veilC = document.getElementById('veilC');
+const sheetEl = document.getElementById('sheet'), scaleEl = document.getElementById('scale'), northSvg = document.getElementById('northSvg');
+const vis = (p, a, b, f = 0.03) => Math.min(range(p, a, a + f), 1 - range(p, b - f, b));
+const wv = new THREE.Vector3(), tgt = new THREE.Vector3();
+const waterC = new THREE.Color(WATER), pipeReal = new THREE.Color('#20221c'), sprayReal = new THREE.Color('#d6efff');
+
+let pS = 0, last = performance.now(), lastReal = -1;
+function frame(now) {
+  requestAnimationFrame(frame);
+  scroll.raf(now);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  pS = K.damp(pS, scroll.progress(film), 7, dt);
+  const p = pS, t = now / 1000;
+
+  // camera
+  const fov = kf(p, FOV), pol = kf(p, POLAR), az = kf(p, AZ) + (p > 0.9 ? Math.sin(t * 0.15) * 0.08 : 0), S = kf(p, SIZE) * Math.max(1, 1.25 / camera.aspect);
+  const dist = S / Math.tan(THREE.MathUtils.degToRad(fov) / 2);
+  tgt.set(...kf(p, TARGET)); if (camera.aspect < 1) tgt.x *= 0.15;
+  camera.fov = fov; camera.near = Math.max(0.1, dist * 0.05); camera.far = dist * 4 + 200; camera.updateProjectionMatrix();
+  camera.position.set(tgt.x + Math.sin(pol) * Math.sin(az) * dist, tgt.y + Math.cos(pol) * dist, tgt.z + Math.sin(pol) * Math.cos(az) * dist);
+  camera.up.copy(up0).lerp(up1, clamp(pol / 0.35)).normalize();
+  camera.lookAt(tgt);
+
+  // realness (paper drawing → colour)
+  const real = ease.inOut(range(p, 0.76, 0.86));
+  if (Math.abs(real - lastReal) > 0.001) {
+    K.setRealness(real, PAPER);
+    lastReal = real;
+  }
+  inkMat.opacity = 1 - real * 0.92;
+  grid.material.opacity = 0.09 * (1 - real);
+  hemi.intensity = lerp(2.2, 1.0, real); sun.intensity = lerp(1.2, 2.6, real);
+  pipeMat.color.copy(waterC).lerp(pipeReal, real);
+  stage.style.setProperty('--frame', 1 - real * 0.8);
+
+  // layer 01: stake-out, plan, extrude
+  const draw = range(p, -0.02, 0.05);
+  stakeMat.opacity = 1 - real * 0.7; dimMat.opacity = (1 - range(p, 0.2, 0.28)) * 0.9;
+  boundary.geometry.setDrawRange(0, Math.ceil(draw * 5));
+  stakes.forEach((s, i) => { s.scale.y = Math.max(0.001, range(p, 0.1 + i * 0.01, 0.16 + i * 0.01)); });
+  const extrude = ease.inOut(range(p, 0.1, 0.22));
+  house.scale.y = Math.max(0.004, extrude);
+  fences.forEach((f, i) => { f.scale.y = Math.max(0.004, ease.out(range(p, 0.14 + i * 0.01, 0.22 + i * 0.01))); });
+  mounds.forEach((m, i) => { m.scale.y = Math.max(0.001, extrude * m.userData.s * (1 - clamp(range(p, 0.2, 0.28) * 1.4 - i * 0.05))); m.visible = m.scale.y > 0.01; });
+
+  // layer 02: irrigation
+  pipes.forEach((pp, i) => pp.userData.setDraw(range(p, 0.31 + i * 0.03, 0.39 + i * 0.01)));
+  drip.forEach((d) => d.userData.setDraw(range(p, 0.38, 0.44)));
+  const pop = range(p, 0.4, 0.43);
+  circles.forEach((c, i) => { const k = ease.outBack(range(p, 0.41 + i * 0.008, 0.45 + i * 0.008)); c.scale.setScalar(Math.max(0.001, k)); c.visible = k > 0.01; c.material.opacity = 1 - real; });
+  const rate = range(p, 0.43, 0.45) * (1 - range(p, 0.93, 1) * 0.6);
+  sprinklers.forEach((s) => { s.s.userData.setPop(pop); s.sp.material.color.copy(waterC).lerp(sprayReal, real); s.sp.userData.update(dt, rate, s.o); });
+  waterLine2.opacity = 1 - real;
+  const flowOn = range(p, 0.385, 0.41) * (1 - range(p, 0.76, 0.8));
+  flowMat.opacity = flowOn;
+  for (const f of flows) {
+    f.m.visible = flowOn > 0.01;
+    if (!f.m.visible) continue;
+    const drawn = f.isDrip ? range(p, 0.38, 0.44) : range(p, 0.31 + f.i * 0.03, 0.39 + f.i * 0.01);
+    for (let j = 0; j < f.n; j++) {
+      const u = (j / f.n + t * (f.isDrip ? 0.6 : 1.6) / f.len) % 1;
+      f.path.getPointAt(u, fp);
+      dummy.position.copy(fp);
+      dummy.scale.setScalar(u < drawn ? 1 : 0.0001);
+      dummy.updateMatrix(); f.m.setMatrixAt(j, dummy.matrix);
+    }
+    f.m.instanceMatrix.needsUpdate = true;
+  }
+
+  // layer 03: planting
+  plantMat.opacity = 1 - real;
+  hedgeDim.visible = range(p, 0.62, 0.64) > 0 && p < 0.75;
+  symbols.forEach((g, i) => { const k = ease.out(range(p, 0.53 + i * 0.008, 0.56 + i * 0.008)); g.scale.setScalar(Math.max(0.001, k)); g.visible = k > 0.01 && real < 1; });
+  hedgeSym.forEach((g, i) => { g.visible = range(p, 0.54, 0.55) > 0 && real < 1; g.children.forEach((c, j) => c.visible = j / g.children.length < range(p, 0.54 + i * 0.01, 0.58 + i * 0.01)); });
+  trees.forEach((tr) => { const k = range(p, 0.57 + tr.d * 0.07, 0.61 + tr.d * 0.07); tr.o.visible = k > 0; tr.o.scale.setScalar(Math.max(0.0001, ease.outBack(k))); });
+  hedges.forEach((h, i) => h.userData.setGrow(range(p, 0.6 + i * 0.012, 0.67 + i * 0.012)));
+
+  // layer 04: lawn rolls in as the drawing turns real
+  const roll = range(p, 0.77, 0.86);
+  lawn.userData.setRoll(ease.inOut(roll)); tufts.visible = roll > 0.98; stones.visible = roll > 0.98;
+
+  // overlays: dimensions, tags, legend, stamp
+  const dimO = (1 - range(p, 0.08, 0.14)) * range(p, -0.04, 0);
+  const pw = K.toScreen(wv.set(0, 0, -10.2), camera, stage), pd = K.toScreen(wv.set(-14.2, 0, 0), camera, stage);
+  dimW.style.transform = `translate(${pw.x}px, ${pw.y}px)`; dimD.style.transform = `translate(${pd.x}px, ${pd.y}px) rotate(-90deg)`;
+  dimW.style.opacity = dimD.style.opacity = dimO;
+  for (const n of notes) {
+    const o = vis(p, n.a, n.b, 0.015);
+    n.el.style.opacity = o;
+    if (o <= 0.001) continue;
+    const s = K.toScreen(wv.copy(n.v), camera, stage);
+    n.el.style.transform = `translate(${s.x}px, ${s.y}px)`;
+  }
+  for (const tg of tagged) {
+    const o = vis(p, 0.6 + tg.t.d * 0.07, 0.745, 0.025);
+    if (o <= 0.001) { tg.el.style.opacity = 0; tg.line.style.opacity = 0; continue; }
+    const a = K.toScreen(wv.set(tg.t.x, tg.t.o.position.y + (tg.t.cr > 1.1 ? 3.0 : 2.4), tg.t.z), camera, stage);
+    const b = { x: a.x + (tg.i % 2 ? 70 : -70), y: Math.max(262, a.y - 60 - tg.i * 8) };
+    tg.el.style.opacity = o; tg.el.style.transform = `translate(${b.x}px, ${b.y + (1 - o) * 20}px)`;
+    tg.line.setAttribute('x1', a.x); tg.line.setAttribute('y1', a.y); tg.line.setAttribute('x2', b.x); tg.line.setAttribute('y2', b.y); tg.line.style.opacity = o;
+  }
+  const L = p < 0.3 ? 0 : p < 0.52 ? 1 : p < 0.75 ? 2 : 3;
+  legend.forEach((d, i) => { d.classList.toggle('on', i <= L); d.classList.toggle('done', i < L || p > 0.88); });
+  sheetEl.textContent = `0${L + 1} / 04`;
+  scaleEl.textContent = '1 : ' + Math.max(10, Math.round(dist * 1.05 / 5) * 5);
+  northSvg.style.transform = `rotate(${(-az * 180 / Math.PI).toFixed(1)}deg)`;
+
+  caps(p);
+  veilL.style.opacity = Math.max(vis(p, -1, 0.1), vis(p, 0.12, 0.29), vis(p, 0.31, 0.51), vis(p, 0.53, 0.73), vis(p, 0.755, 0.89)) * 0.95;
+  veilC.style.opacity = vis(p, 0.905, 9) * 0.9;
+
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+setTimeout(() => document.getElementById('loader').classList.add('done'), 700);
+</script>
+</body>
+</html>

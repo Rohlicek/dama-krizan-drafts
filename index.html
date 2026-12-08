@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAMA Križan – návrhy landing page</title>
+<meta name="claude:search" content="A hub page linking three draft landing-page concepts for a garden and nursery company: irrigation, tree and hedge sales, and garden builds. Each card opens a scroll-driven 3D film. Similar to a design pitch or concept board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { min-height: 100vh; padding: 0 var(--pad) 60px; }
+  .site-head { position: static; padding: 26px 0; }
+  h1 { font-size: clamp(44px, 6vw, 92px); margin: 6vh 0 14px; letter-spacing: -.025em; line-height: 1; }
+  h1 em { font-style: normal; color: var(--smaragd); }
+  .intro { max-width: 40rem; color: var(--muted); margin-bottom: 48px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1.5px solid var(--cernozem); border-radius: 14px; text-decoration: none; transition: transform .35s, box-shadow .35s; min-height: 360px; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba(34,32,26,.5); }
+  .card .sw { height: 150px; border-radius: 9px; position: relative; overflow: hidden; }
+  .card h2 { margin: 0; font-size: 30px; letter-spacing: -.02em; }
+  .card p { margin: 0; font-size: 15px; color: #4a463c; }
+  .card .go { margin-top: auto; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .s1 { background: linear-gradient(180deg, #efe6d3 0 55%, #7c8f36 55% 100%); }
+  .s1::after { content: ""; position: absolute; left: 50%; bottom: 45%; width: 26px; height: 90px; margin-left: -13px; background: #46561f; border-radius: 50% 50% 4px 4px / 85% 85% 4px 4px; }
+  .s2 { background: radial-gradient(ellipse at 50% 60%, #2a3329, #12110e 70%); }
+  .s2::before, .s2::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; background: #050504; }
+  .s2::before { top: 0; } .s2::after { bottom: 0; }
+  .s2 span { position: absolute; inset: 0; display: grid; place-items: center; color: #f2c46b; font-weight: 800; font-size: 30px; letter-spacing: -.02em; }
+  .s3 { background: #efe6d3 repeating-linear-gradient(0deg, rgba(34,32,26,.08) 0 1px, transparent 1px 16px), #efe6d3 repeating-linear-gradient(90deg, rgba(34,32,26,.08) 0 1px, transparent 1px 16px); border: 1px solid rgba(34,32,26,.25); }
+  .s3::after { content: ""; position: absolute; inset: 26px 40px; border: 1.5px dashed #d9893a; }
+  .s3 i { position: absolute; width: 60px; height: 60px; border-radius: 50%; border: 1.5px dashed #2f6f9f; left: 30%; top: 30%; }
+  .note { margin-top: 40px; font-size: 14px; color: var(--muted); max-width: 46rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="logo" href="index.html" aria-label="DAMA Križan">
+    <svg viewBox="-10 -30 420 190" role="img" aria-hidden="true"><g fill="currentColor"><path fill-rule="evenodd" d="M0 0H40C73 0 94 20 94 50S73 100 40 100H0ZM16 16H40C62 16 77 30 77 50S62 84 40 84H16Z"/><path transform="translate(106)" d="M0 100 37 0H55L92 100H74L46 22 18 100Z"/><path transform="translate(210)" d="M0 100V0H18L51 57 84 0H102V100H85V33L57 82H45L17 33V100Z"/><path transform="translate(324)" d="M0 100 37 0H55L92 100H74L46 22 18 100Z"/></g><g transform="translate(0 132)" fill="none" stroke="currentColor" stroke-width="5.5"><path d="M2.75 0V34M2.75 21 24 0M9.5 14.5 25 34"/><path transform="translate(80)" d="M2.75 34V2.75H15a8.6 8.6 0 0 1 0 17.2H2.75M13 19.95 24 34"/><path transform="translate(158)" d="M2.75 0V34"/><g transform="translate(212)"><path d="M0 2.75H21L0 31.25H21"/><path d="M4.5-12.5 10.5-5.5 16.5-12.5"/></g><path transform="translate(290)" d="M0 34 11.5 0 23 34"/><path transform="translate(369)" d="M2.75 34V2.75L21.25 31.25V0"/></g></svg>
+    <span class="tag">Návrhy · december 2026</span>
+  </a>
+</header>
+<span class="mono" style="color:var(--muted)">Landing page · 3 varianty · 3D scroll</span>
+<h1>Záhrada, ktorá sa<br><em>odohráva pri skrolovaní.</em></h1>
+<p class="intro">Tri návrhy úvodnej stránky v dizajne nového webu – fonty, farby a logo zostávajú. Každý rozpráva príbeh troch hlavných služieb: závlahy, predaj stromov a realizácie, ako film riadený skrolovaním.</p>
+<div class="grid">
+  <a class="card" href="variant-1-film.html">
+    <div class="sw s1"></div>
+    <span class="mono">Variant 1</span>
+    <h2>Film</h2>
+    <p>Jeden súvislý prelet kamerou. Tuja v hmle → škôlka → prázdny pozemok, kde sa vykopú ryhy, vystúpia postrekovače, rozvinie sa trávnik a vyrastie plot so stromami v zlatej hodine.</p>
+    <span class="go">Otvoriť →</span>
+  </a>
+  <a class="card" href="variant-2-produkt.html">
+    <div class="sw s2"><span>Akt I · II · III</span></div>
+    <span class="mono">Variant 2</span>
+    <h2>Produktový film</h2>
+    <p>Tmavý, kinematografický štýl s čiernymi pásmi. Rozložený postrekovač v reze pôdy, otočný podstavec s drevinami a cenami, ktoré sa znásobia do živého plota, a lietajúca dioráma záhrady.</p>
+    <span class="go">Otvoriť →</span>
+  </a>
+  <a class="card" href="variant-3-plan.html">
+    <div class="sw s3"><i></i></div>
+    <span class="mono">Variant 3</span>
+    <h2>Plán</h2>
+    <p>Nadväzuje na kreslené ilustrácie webu. Začína ako výkres situácie s kótami, kamera sa sklopí do 3D, vrstvy (terén, závlaha, výsadba) sa vytiahnu z plánu a výkres sa na konci zmení na farebnú realitu.</p>
+    <span class="go">Otvoriť →</span>
+  </a>
+</div>
+<p class="note">Pod filmom má každý variant celú stránku: služby ako výkresy, kalkulačku živého plota (potiahnite kótu), dreviny s cenami, postup, otázky a kontakt – v štýle daného variantu.</p>
+<p class="note">Pracovné návrhy – 3D scény sú ilustračné, ceny drevín sú prevzaté z aktuálneho webu. Najlepšie na počítači v Chrome alebo Edge.</p>
+</body>
+</html>
