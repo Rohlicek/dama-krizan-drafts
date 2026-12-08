@@ -19,4 +19,4 @@ node server.js
 
 then open http://localhost:5178. Opening `index.html` straight from disk also works.
 
-This branch is an orphan – it shares no history with `main` and does not trigger CI. It is pure static files, so GitHub Pages can serve it from this branch's root.
+Live preview (GitHub Pages): https://rohlicek.github.io/dama-krizan-drafts/
